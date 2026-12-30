@@ -1,51 +1,53 @@
-import { values, valuesSection } from '../../data/content.js';
-import Icon from '../ui/Icon.jsx';
+import { values } from '../../data/content.js';
 import useReveal from '../ui/useReveal.js';
+import Scene from '../fiber/Scene.jsx';
 import './Values.css';
 
-/**
- * Seção "Nossos Valores". Substitui a antiga seção de processo: valor é
- * conjunto, não sequência, então são cards (sem numeração de etapas).
- * O valor marcado com `featured` em content.js vira o card de destaque em
- * largura cheia; os demais formam a grade.
- */
+/* Raio de cada camada do corte, do núcleo para fora, na ordem de values.items */
+const threads = [
+  [236, 36, 0],
+  [206, 32, 0.1],
+].flatMap(([radius, count, offset]) =>
+  Array.from({ length: count }, (_, i) => {
+    const angle = (i / count) * Math.PI * 2 + offset;
+    return [320 + Math.cos(angle) * radius, 320 + Math.sin(angle) * radius];
+  })
+);
+
+/** Corte transversal de um cabo de fibra: cinco camadas, cinco valores. */
 export default function Values() {
   const ref = useReveal();
-  const featured = values.find((value) => value.featured);
-  const rest = values.filter((value) => !value.featured);
 
   return (
-    <section className="values" id="nossos-valores">
-      <div className="container reveal" ref={ref}>
-        <div className="section-head">
-          <p className="eyebrow">{valuesSection.eyebrow}</p>
-          <h2 className="section-title">{valuesSection.title}</h2>
-          <p className="section-lead">{valuesSection.lead}</p>
+    <section className="values" id="diferenciais" data-fiber-block>
+      <div className="container values__inner reveal" ref={ref}>
+        <div className="values__head">
+          <h2 className="section-title">{values.title}</h2>
+          <p className="section-lead">{values.lead}</p>
         </div>
 
-        {featured && (
-          <article className="value value--featured">
-            <span className="value__icon" aria-hidden="true">
-              <Icon name={featured.icon} />
-            </span>
-            <div className="value__body">
-              <h3>{featured.title}</h3>
-              <p>{featured.description}</p>
-            </div>
-          </article>
-        )}
+        <Scene side="left" className="values__scene">
+          <svg className="cut" viewBox="0 0 640 640" role="img" aria-label="Corte de um cabo de fibra óptica com cinco camadas">
+            <circle className="cut__jacket" cx="320" cy="320" r="310" />
+            <circle className="cut__gap" cx="320" cy="320" r="262" />
+            {threads.map(([x, y]) => (
+              <circle className="cut__thread" key={`${x}${y}`} cx={x} cy={y} r="13" />
+            ))}
+            <circle className="cut__coating" cx="320" cy="320" r="182" />
+            <circle className="cut__cladding" cx="320" cy="320" r="116" />
+            <circle className="cut__core" cx="320" cy="320" r="52" />
+          </svg>
+        </Scene>
 
-        <div className="values__grid">
-          {rest.map((value) => (
-            <article className="value" key={value.title}>
-              <span className="value__icon" aria-hidden="true">
-                <Icon name={value.icon} />
-              </span>
+        <ol className="values__list">
+          {values.items.map((value, index) => (
+            <li key={value.title} className={`value value--${index}`}>
               <h3>{value.title}</h3>
+              <span className="value__layer">{value.layer}</span>
               <p>{value.description}</p>
-            </article>
+            </li>
           ))}
-        </div>
+        </ol>
       </div>
     </section>
   );

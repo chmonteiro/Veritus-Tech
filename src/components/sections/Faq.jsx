@@ -11,9 +11,8 @@ export default function Faq() {
 
   return (
     <section className="faq" id="duvidas">
-      <div className="container reveal" ref={ref}>
-        <div className="section-head">
-          <p className="eyebrow">{faq.eyebrow}</p>
+      <div className="container faq__inner reveal" ref={ref}>
+        <div>
           <h2 className="section-title">{faq.title}</h2>
           <p className="section-lead">{faq.lead}</p>
         </div>

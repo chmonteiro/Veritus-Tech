@@ -2,29 +2,41 @@
   position: sticky;
   top: 0;
   z-index: 100; /* acima do overlay do menu mobile (90) */
-  background: rgba(5, 13, 26, 0.72);
-  backdrop-filter: blur(14px) saturate(140%);
-  -webkit-backdrop-filter: blur(14px) saturate(140%);
-  border-bottom: 1px solid transparent;
-  transition: border-color 0.3s var(--ease), box-shadow 0.3s var(--ease),
-    background 0.3s var(--ease);
+  background: var(--bg-1);
+  border-bottom: 1px solid var(--line);
 }
 
-.header--scrolled {
-  border-bottom-color: var(--line);
-  box-shadow: 0 10px 34px -12px rgba(3, 10, 24, 0.7);
-  background: rgba(5, 13, 26, 0.9);
+/* A linha da base acende com a leitura. Onde o navegador não tem
+   animação por rolagem, ela simplesmente não aparece. */
+@supports (animation-timeline: scroll()) {
+  .header::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -1px;
+    height: 2px;
+    background: var(--fiber);
+    transform-origin: 0 50%;
+    animation: read linear both;
+    animation-timeline: scroll(root);
+  }
+
+  @keyframes read {
+    from {
+      transform: scaleX(0);
+    }
+  }
 }
 
 .header__inner {
   display: flex;
   align-items: center;
+  justify-content: space-between;
   gap: 22px;
   height: var(--header-h);
 }
 
-/* Logo e CTA nunca encolhem. Sem isto o flex comprime os dois em silêncio
-   quando o espaço aperta, em vez de deixar o hamburguer assumir. */
 .logo,
 .header__cta,
 .header__burger {
@@ -34,107 +46,100 @@
 .logo {
   display: inline-flex;
   align-items: center;
-  gap: 11px;
+  gap: 12px;
   min-height: 44px; /* alvo de toque */
-  color: var(--text-primary);
   font-family: var(--font-display);
-  font-weight: 700;
-  font-size: 1.06rem;
-  letter-spacing: -0.02em;
-}
-
-.logo__mark {
-  display: grid;
-  place-items: center;
-  border-radius: 10px;
-  background: linear-gradient(150deg, rgba(111, 199, 242, 0.22), rgba(111, 199, 242, 0.04));
-  border: 1px solid var(--line-strong);
-  color: var(--accent);
-  box-shadow: 0 0 24px -8px var(--glow);
-}
-
-.logo__text b {
-  color: var(--accent);
-  font-weight: 700;
+  font-weight: 600;
+  font-size: 1.35rem;
+  letter-spacing: -0.01em;
 }
 
 .header__nav {
-  display: flex;
-  gap: 4px;
-  margin-left: auto;
+  display: none;
+  gap: clamp(4px, 1vw, 14px);
 }
 
 .header__link {
   position: relative;
-  font-size: 0.9rem;
-  color: var(--text-secondary);
-  padding: 9px 13px;
-  border-radius: 8px;
-  transition: color 0.2s, background 0.2s;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 10px;
+  white-space: nowrap;
+  font-weight: 600;
+  font-size: 1rem;
+  color: var(--text-soft);
+  transition: color 0.16s ease;
 }
 
-.header__link:hover {
-  color: var(--text-primary);
-  background: rgba(255, 255, 255, 0.04);
-}
-
-/* Seção atual: acende no accent da marca (scroll-spy no Header.jsx) */
+.header__link:hover,
 .header__link.is-active {
-  color: var(--accent);
-  background: rgba(111, 199, 242, 0.08);
+  color: var(--text);
 }
 
-.header__cta {
-  padding: 11px 18px;
-  font-size: 0.85rem;
-  min-height: 42px;
+/* Seção atual (scroll-spy no Header.jsx) */
+.header__link::after {
+  content: '';
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  bottom: 4px;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--fiber);
+  opacity: 0;
+  transform: scaleX(0.3);
+  transition: opacity 0.2s ease, transform 0.2s var(--ease);
+}
+
+.header__link.is-active::after {
+  opacity: 1;
+  transform: none;
+}
+
+.btn.header__cta {
+  display: none;
+  min-height: 46px;
+  padding: 10px 22px;
 }
 
 /* Hamburguer */
 .header__burger {
-  display: none;
+  display: flex;
   flex-direction: column;
   justify-content: center;
-  gap: 5px;
-  width: 44px;
-  height: 44px;
-  padding: 10px;
-  margin-left: auto;
-  border-radius: 10px;
-  border: 1px solid var(--line);
+  gap: 6px;
+  width: 48px;
+  height: 48px;
+  padding: 12px;
+  margin-right: -12px;
 }
 
 .header__burger span {
   display: block;
-  height: 2px;
+  height: 2.5px;
   border-radius: 2px;
-  background: var(--text-primary);
-  transition: transform 0.3s var(--ease), opacity 0.2s;
+  background: var(--text);
+  transition: transform 0.25s var(--ease), opacity 0.2s;
 }
 
 .header__burger.is-open span:nth-child(1) {
-  transform: translateY(7px) rotate(45deg);
+  transform: translateY(8.5px) rotate(45deg);
 }
 .header__burger.is-open span:nth-child(2) {
   opacity: 0;
 }
 .header__burger.is-open span:nth-child(3) {
-  transform: translateY(-7px) rotate(-45deg);
+  transform: translateY(-8.5px) rotate(-45deg);
 }
 
-/* 1024px, e não 860: logo + 5 itens + botão somam ~895px de largura natural.
-   Abaixo disso o header espremia a navegação em vez de colapsar. Ao adicionar
-   um item ao menu, remeça essa largura antes de confiar no breakpoint. */
-@media (max-width: 1024px) {
+@media (min-width: 1024px) {
   .header__nav,
-  /* .btn.header__cta e não só .header__cta: senão empata em especificidade
-     com .btn { display: inline-flex } do globals.css e o botão continua
-     visível, empurrando o header para fora da tela. */
   .btn.header__cta {
-    display: none;
+    display: inline-flex;
   }
 
   .header__burger {
-    display: flex;
+    display: none;
   }
 }

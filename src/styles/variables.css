@@ -1,53 +1,61 @@
 /* ============================================
-   VERITUS TECH: Design Tokens
+   VERITUS TECH: Design Tokens (Dark Tech Premium)
    Toda cor, fonte e espaçamento vem daqui.
-   Para mudar a identidade visual, edite só este arquivo.
    ============================================ */
 
 :root {
-  /* Cores: fundos */
-  --bg-deep: #050d1a;        /* hero e contato (azul mais escuro) */
-  --bg-section: #0a1424;     /* seções intermediárias */
-  --bg-section-alt: #0d1930; /* variação sutil entre seções */
-  --bg-card: #101f38;        /* cartões */
-  --bg-card-hover: #142647;
+  /* Fundos: quatro tons próximos, para separar seções sem clarear a página */
+  --bg-0: #05070f;
+  --bg-1: #080c1a;
+  --bg-2: #0b1124;
+  --surface: #101935;
 
-  /* Cores: texto */
-  --text-primary: #f2f6fb;
-  --text-secondary: #a8b8cd;
-  --text-muted: #6b7f99;
+  /* Linhas */
+  --line: #1c2850;
+  --line-strong: #33457f;
 
-  /* Cores: marca */
-  --accent: #6fc7f2;         /* azul claro Veritus */
-  --accent-strong: #62c3f0;  /* botão principal */
-  --accent-dark: #071018;    /* texto sobre botão claro */
+  /* Texto */
+  --text: #f1f4ff;
+  --text-soft: #a9b5d6;
 
-  /* Bordas e brilho */
-  --line: rgba(111, 199, 242, 0.14);        /* bordas sutis */
-  --line-strong: rgba(111, 199, 242, 0.3);  /* bordas em destaque */
-  --line-hair: rgba(111, 199, 242, 0.07);   /* grade de fundo */
-  --glow: rgba(98, 195, 240, 0.35);         /* halo dos elementos de marca */
+  /* Azul da marca: cheio em blocos, claro em texto e links */
+  --blue: #2f5bff;
+  --blue-deep: #1a3bcb;
+  --link: #8ea8ff;
+
+  /* Ciano só existe na fibra e no foco do teclado */
+  --fiber: #2fd8ff;
+
+  /* Âmbar só existe no botão principal */
+  --cta: #ffb400;
+  --cta-hover: #ffc94a;
+  --cta-active: #e69e00;
+  --cta-ink: #0a0f1f;
 
   /* Tipografia */
-  --font-display: 'Sora', system-ui, sans-serif;
-  --font-body: 'Instrument Sans', system-ui, sans-serif;
-  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  --font-display: 'Funnel Display', system-ui, sans-serif;
+  --font-body: 'Funnel Sans', system-ui, sans-serif;
 
-  /* Layout */
-  --container: 1180px;
-  --gutter: clamp(20px, 5vw, 40px); /* margem lateral segura em qualquer tela */
-  --radius: 14px;
-  --radius-lg: 20px;
-  --section-y: clamp(76px, 10vw, 132px);
-  --header-h: 70px;
+  /* Layout: --container inclui a margem lateral */
+  --container: 1360px;
+  --gutter: 24px;
+  --radius-lg: 26px;
+  --section-y: clamp(76px, 10vw, 136px);
+  --header-h: 64px;
 
   /* Transições */
-  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease: cubic-bezier(0.23, 1, 0.32, 1);
 }
 
-/* Abaixo de 420px o respiro lateral aperta para sobrar espaço ao conteúdo */
-@media (max-width: 420px) {
+@media (min-width: 720px) {
   :root {
-    --gutter: 18px;
+    --gutter: 48px;
+  }
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --gutter: 40px;
+    --header-h: 76px;
   }
 }

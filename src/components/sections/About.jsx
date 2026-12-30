@@ -1,80 +1,69 @@
 import { useState } from 'react';
 import { about } from '../../data/content.js';
-import TechLogo from '../ui/TechLogo.jsx';
 import useReveal from '../ui/useReveal.js';
+import CheckList from '../ui/CheckList.jsx';
 import './About.css';
 
 export default function About() {
   const ref = useReveal();
   const { founder } = about;
 
-  /* Enquanto public/fundador.jpg não existir, a imagem falha ao carregar.
-     Em vez de mostrar o ícone de imagem quebrada, escondemos o <img> e
-     deixamos aparecer a silhueta de fallback desenhada em CSS. */
+  /* Se public/fundador.jpg faltar, esconde o <img> e o quadro fica vazio
+     em vez de mostrar imagem quebrada. */
   const [photoFailed, setPhotoFailed] = useState(false);
 
   return (
     <section className="about" id="quem-somos">
       <div className="container reveal" ref={ref}>
-        <div className="section-head">
-          <p className="eyebrow">{about.eyebrow}</p>
-          <h2 className="section-title">{about.title}</h2>
-        </div>
+        <h2 className="section-title about__title">{about.title}</h2>
 
-        <div className="about__summary">
-          {about.summary.map((paragraph) => (
-            <p key={paragraph}>{paragraph}</p>
-          ))}
-        </div>
+        <div className="about__grid">
+          <figure className="founder">
+            <div className="founder__photo">
+              {!photoFailed && (
+                <img
+                  src={founder.photo}
+                  alt={founder.photoAlt}
+                  width="400"
+                  height="400"
+                  loading="lazy"
+                  style={{ transformOrigin: founder.photoFocus, '--photo-zoom': founder.photoZoom }}
+                  onError={() => setPhotoFailed(true)}
+                />
+              )}
+            </div>
+            <figcaption>
+              <strong>{founder.name}</strong>
+              <span>{founder.role}</span>
+            </figcaption>
+          </figure>
 
-        <figure className="founder">
-          <div className="founder__photo">
-            {!photoFailed && (
-              <img
-                src={founder.photo}
-                alt={founder.photoAlt}
-                width="180"
-                height="180"
-                loading="lazy"
-                style={{
-                  transformOrigin: founder.photoFocus,
-                  '--photo-zoom': founder.photoZoom,
-                }}
-                onError={() => setPhotoFailed(true)}
-              />
-            )}
+          <div className="about__story">
+            <p className="about__statement">{about.statement}</p>
+            <p>{about.text}</p>
+            <details className="about__more">
+              <summary>{founder.more}</summary>
+              {founder.bio.map((paragraph) => (
+                <p key={paragraph}>{paragraph}</p>
+              ))}
+              <p>{founder.infra.join(', ')}.</p>
+            </details>
           </div>
 
-          <figcaption className="founder__body">
-            <span className="founder__role">{founder.role}</span>
-            <h3>{founder.name}</h3>
+          <div className="about__audience" id="para-quem">
+            <h3>{about.audience.title}</h3>
+            <CheckList items={about.audience.items} />
+          </div>
 
-            {founder.bio.map((paragraph) => (
-              <p key={paragraph}>{paragraph}</p>
+          <dl className="about__pillars">
+            {about.pillars.map((pillar) => (
+              <div key={pillar.label}>
+                <dt>{pillar.label}</dt>
+                <dd>{pillar.text}</dd>
+              </div>
             ))}
-
-            <div className="founder__stack">
-              <span className="founder__stack-label">Stack principal</span>
-              <ul className="founder__chips">
-                {founder.stack.map((tech) => (
-                  <li key={tech.name} style={{ '--brand': tech.color }}>
-                    <TechLogo name={tech.logo} />
-                    {tech.name}
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            <div className="founder__stack">
-              <span className="founder__stack-label">Infraestrutura &amp; práticas</span>
-              <ul className="founder__chips founder__chips--plain">
-                {founder.infra.map((item) => (
-                  <li key={item}>{item}</li>
-                ))}
-              </ul>
-            </div>
-          </figcaption>
-        </figure>
+          </dl>
+        </div>
       </div>
     </section>
   );

@@ -1,49 +1,41 @@
 import { useState, useEffect } from 'react';
 import Logo from '../ui/Logo.jsx';
-import { WhatsAppIcon } from '../ui/Icon.jsx';
 import MobileMenu from './MobileMenu.jsx';
 import { nav } from '../../data/content.js';
-import { whatsappLink, externalLink } from '../../lib/whatsapp.js';
 import './Header.css';
 
 export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
+  const [pastHero, setPastHero] = useState(false);
   const [activeId, setActiveId] = useState('');
 
-  // Sombra sutil quando a página rola
+  // O CTA do topo só ganha a cor de destaque entre o hero e o contato:
+  // assim nunca há dois botões principais disputando o mesmo olhar.
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 12);
+    const onScroll = () => setPastHero(window.scrollY > window.innerHeight * 0.75);
     window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  // Acende na nav o link da seção que está na tela (scroll-spy).
-  // A faixa -45%/-55% mira o miolo da viewport, então a troca acontece
-  // quando a seção chega ao centro, não na borda.
+  // Acende na nav a seção que está no meio da tela (scroll-spy). Observa
+  // todas as seções, para apagar o link quando a atual não está no menu.
   useEffect(() => {
-    const sections = nav
-      .map((item) => document.getElementById(item.href.slice(1)))
-      .filter(Boolean);
-    if (!sections.length) return;
-
     const observer = new IntersectionObserver(
       (entries) => {
-        const onScreen = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
-        if (onScreen[0]) setActiveId(onScreen[0].target.id);
+        const current = entries.find((entry) => entry.isIntersecting);
+        if (current) setActiveId(current.target.id);
       },
       { rootMargin: '-45% 0px -55% 0px' }
     );
 
-    sections.forEach((section) => observer.observe(section));
+    document.querySelectorAll('main > section[id]').forEach((section) => observer.observe(section));
     return () => observer.disconnect();
   }, []);
 
   return (
     <>
-      <header className={`header ${scrolled ? 'header--scrolled' : ''}`}>
+      <header className="header">
         <div className="container header__inner">
           <Logo />
 
@@ -64,9 +56,11 @@ export default function Header() {
             })}
           </nav>
 
-          <a {...externalLink} href={whatsappLink} className="btn btn--primary header__cta">
-            <WhatsAppIcon size={15} />
-            Falar no WhatsApp
+          <a
+            href="#contato"
+            className={`btn header__cta ${pastHero && activeId !== 'contato' ? 'btn--primary' : 'btn--secondary'}`}
+          >
+            Pedir atendimento
           </a>
 
           {/* Botão hamburguer (só mobile) */}
@@ -84,8 +78,7 @@ export default function Header() {
         </div>
       </header>
 
-      {/* Menu mobile fica FORA do header: o backdrop-filter do header
-          quebrava o position: fixed e deixava o fundo transparente */}
+      {/* Fora do <header> para cobrir a tela inteira por baixo dele */}
       <MobileMenu open={menuOpen} onClose={() => setMenuOpen(false)} />
     </>
   );

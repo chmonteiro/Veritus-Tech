@@ -1,62 +1,51 @@
 import Logo from '../ui/Logo.jsx';
-import { site, seo } from '../../data/content.js';
+import { site, seo, nav, solutions } from '../../data/content.js';
+import { whatsappLink, externalLink } from '../../lib/whatsapp.js';
 import './Footer.css';
-
-const footerLinks = [
-  { label: 'Soluções', href: '#solucoes' },
-  { label: 'Valores', href: '#nossos-valores' },
-  { label: 'Quem somos', href: '#quem-somos' },
-  { label: 'Contato', href: '#contato' },
-];
 
 export default function Footer() {
   return (
     <footer className="footer">
       <div className="container footer__inner">
-        <Logo size={16} markSize={30} />
+        <div className="footer__brand">
+          <Logo />
+          <p>{site.tagline}</p>
+          {/* Perfil da empresa: conteúdo real, que também ajuda na busca local */}
+          <h2>{seo.heading}</h2>
+          <p>{seo.description}</p>
+          <p>{seo.coverage}</p>
+        </div>
 
-        <nav className="footer__links" aria-label="Links do rodapé">
-          {footerLinks.map((item) => (
-            <a key={item.href} href={item.href}>
-              {item.label}
+        <nav aria-label="Soluções">
+          <h3>Soluções</h3>
+          {solutions.items.map((item) => (
+            <a key={item.id} href={`#${item.id}`}>
+              {item.short}
             </a>
           ))}
         </nav>
 
-        <p className="footer__tagline">{site.tagline}</p>
-      </div>
+        <nav aria-label="Links do rodapé">
+          <h3>Veritus</h3>
+          {nav
+            .filter((item) => item.href !== '#solucoes')
+            .map((item) => (
+              <a key={item.href} href={item.href}>
+                {item.label}
+              </a>
+            ))}
+        </nav>
 
-      {/* Bloco de SEO: discreto de propósito. É conteúdo real e rastreável
-          (perfil da empresa, serviços, área e contato) que reforça as
-          palavras-chave sem poluir o visual para o visitante. */}
-      <div className="container">
-        <details className="seo">
-          <summary className="seo__toggle">{seo.label}</summary>
-
-          <div className="seo__panel">
-            <h2 className="seo__heading">{seo.heading}</h2>
-            <p className="seo__text">{seo.description}</p>
-
-            <dl className="seo__facts">
-              <div>
-                <dt>Serviços</dt>
-                <dd>{seo.services.join(' · ')}</dd>
-              </div>
-              <div>
-                <dt>Atendimento</dt>
-                <dd>{seo.coverage}</dd>
-              </div>
-              <div>
-                <dt>Contato</dt>
-                <dd>
-                  {site.name} · {seo.region} ·{' '}
-                  <a href={`https://wa.me/${site.whatsappNumber}`}>{site.whatsappDisplay}</a> ·{' '}
-                  <a href={`mailto:${site.email}`}>{site.email}</a>
-                </dd>
-              </div>
-            </dl>
-          </div>
-        </details>
+        <div>
+          <h3>Contato</h3>
+          <a {...externalLink} href={whatsappLink}>
+            {site.whatsappDisplay}
+          </a>
+          <a href={`mailto:${site.email}`}>{site.email}</a>
+          <a {...externalLink} href={`https://instagram.com/${site.instagram}`}>
+            @{site.instagram}
+          </a>
+        </div>
       </div>
     </footer>
   );

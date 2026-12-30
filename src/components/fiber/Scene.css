@@ -1,0 +1,88 @@
+.scene {
+  position: relative;
+  display: grid;
+  place-items: center;
+  --port-inset: 26px;
+}
+
+.scene__stage {
+  position: absolute;
+  z-index: 0;
+  inset: 12% 0 6%;
+  border-radius: var(--radius-lg);
+  background: var(--stage, var(--surface));
+  border: 1px solid var(--stage-line, var(--line));
+  transition: border-color 0.8s ease;
+}
+
+/* A energia chega no conector e o palco inteiro responde de leve */
+.scene.is-hot .scene__stage {
+  border-color: #5f8dff;
+  transition-duration: 0.1s;
+}
+
+.scene__object {
+  position: relative;
+  z-index: 2;
+  width: min(100%, var(--object, 560px));
+  height: auto;
+  filter: drop-shadow(0 26px 26px rgba(0, 0, 0, 0.45));
+}
+
+/* Celular e tablet: entra de um lado, passa por trás do objeto, sai do outro */
+.scene .port {
+  top: var(--port-y, 54%);
+}
+
+.port--in,
+.scene--flip .port--out {
+  left: var(--port-inset);
+}
+
+.port--out,
+.scene--flip .port--in {
+  left: calc(100% - var(--port-inset));
+}
+
+.port--in {
+  --fiber-in: left;
+}
+
+.port--out {
+  --fiber-out: right;
+}
+
+.scene--flip .port--in {
+  --fiber-in: right;
+}
+
+.scene--flip .port--out {
+  --fiber-out: left;
+}
+
+/* Desktop, duas colunas: entra pela margem do lado do palco e sai por baixo */
+@media (min-width: 1024px) {
+  .scene {
+    --port-inset: 34px;
+  }
+
+  .scene--left .port--in {
+    left: var(--port-inset);
+    top: var(--port-y, 40%);
+    --fiber-in: left;
+  }
+
+  .scene--right .port--in {
+    left: calc(100% - var(--port-inset));
+    top: var(--port-y, 40%);
+    --fiber-in: right;
+  }
+
+  .scene--left .port--out,
+  .scene--right .port--out {
+    left: 50%;
+    top: 94%; /* borda de baixo do palco */
+    --fiber-out: bottom;
+    --port-turn: 90deg;
+  }
+}

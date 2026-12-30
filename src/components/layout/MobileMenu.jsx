@@ -1,17 +1,11 @@
 import { useEffect } from 'react';
-import { nav, navExtra, site } from '../../data/content.js';
+import { nav, site } from '../../data/content.js';
 import { whatsappLink, externalLink } from '../../lib/whatsapp.js';
 import './MobileMenu.css';
 
 /**
  * Menu mobile em tela cheia.
- * Renderizado FORA do <header> de propósito: o backdrop-filter do header
- * cria um containing block que quebra o position: fixed de elementos
- * internos e deixava o fundo transparente. Como componente independente,
- * o overlay cobre a tela inteira com fundo sólido garantido.
- *
- * Na vertical sobra espaço, então mostra os itens do menu desktop + os
- * que não coubessem na barra do topo (navExtra).
+ * Renderizado fora do <header> para cobrir a tela inteira por baixo dele.
  */
 export default function MobileMenu({ open, onClose }) {
   // Trava o scroll da página enquanto o menu está aberto
@@ -42,7 +36,7 @@ export default function MobileMenu({ open, onClose }) {
       aria-hidden={!open}
     >
       <nav className="mobile-menu__nav">
-        {[...nav, ...navExtra].map((item) => (
+        {nav.map((item) => (
           <a key={item.href} href={item.href} onClick={onClose}>
             {item.label}
           </a>
@@ -51,7 +45,7 @@ export default function MobileMenu({ open, onClose }) {
         <a
           {...externalLink}
           href={whatsappLink}
-          className="btn btn--primary"
+          className="btn btn--primary btn--lg"
           onClick={onClose}
         >
           Falar no WhatsApp

@@ -10,16 +10,17 @@
 }
 
 html {
+  color-scheme: dark;
   scroll-behavior: smooth;
 }
 
 body {
   font-family: var(--font-body);
-  background: var(--bg-deep);
-  color: var(--text-primary);
-  line-height: 1.6;
+  font-size: 1.0625rem;
+  line-height: 1.55;
+  background: var(--bg-0);
+  color: var(--text);
   -webkit-font-smoothing: antialiased;
-  overflow-x: hidden; /* garante que nada invada horizontalmente */
 }
 
 img,
@@ -47,268 +48,197 @@ ol {
 }
 
 ::selection {
-  background: var(--accent);
-  color: var(--accent-dark);
+  background: var(--blue);
+  color: #fff;
 }
 
 /* Foco visível em tudo que é operável pelo teclado */
 :focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 3px solid var(--fiber);
   outline-offset: 3px;
-  border-radius: 6px;
+  border-radius: 8px;
 }
 
 /* O header é fixo: sem isso o link de âncora para embaixo dele */
-section[id] {
-  scroll-margin-top: calc(var(--header-h) + 16px);
+[id] {
+  scroll-margin-top: calc(var(--header-h) - 1px);
+}
+
+/* Palavra longa nunca alarga o pai */
+h1,
+h2,
+h3,
+h4,
+p,
+li,
+summary,
+strong,
+small {
+  overflow-wrap: break-word;
+}
+
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
 }
 
 /* ---------- Utilitários ---------- */
 
-/* Container central com margem lateral segura (mobile e desktop) */
+/* Sem z-index de propósito: o palco das cenas precisa ficar abaixo da fibra
+   e o resto acima (ver camadas em Fiber.css) */
 .container {
+  position: relative;
   width: 100%;
   max-width: var(--container);
   margin-inline: auto;
   padding-inline: var(--gutter);
 }
 
-/* Rótulo pequeno acima dos títulos ("O QUE VOCÊ ENCONTRA...") */
-.eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 9px;
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
-  font-weight: 600;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color: var(--accent);
-  margin-bottom: 18px;
-}
-
-.eyebrow::before {
-  content: '';
-  width: 22px;
-  height: 1px;
-  background: linear-gradient(90deg, transparent, var(--accent));
-}
-
-/* Títulos de seção */
-.section-head {
-  max-width: 64ch;
-}
-
 .section-title {
   font-family: var(--font-display);
   font-weight: 700;
-  font-size: clamp(1.75rem, 3.6vw, 2.7rem);
-  line-height: 1.13;
-  letter-spacing: -0.03em;
-  max-width: 20ch;
+  font-size: clamp(2.5rem, 5.4vw, 4.75rem);
+  line-height: 1.02;
+  letter-spacing: -0.035em;
 }
 
 .section-lead {
-  margin-top: 18px;
-  color: var(--text-secondary);
-  max-width: 56ch;
-  font-size: 1rem;
+  margin-top: 22px;
+  font-size: clamp(1.06rem, 1.5vw, 1.3rem);
+  color: var(--text-soft);
+  max-width: 34em;
 }
 
-/* Botões */
+.checks {
+  display: grid;
+  gap: 12px;
+}
+
+.checks li {
+  display: flex;
+  gap: 12px;
+}
+
+.checks svg {
+  flex: none;
+  margin-top: 4px;
+  color: var(--link);
+}
+
+/* ---------- Botões ----------
+   Primário (âmbar): só a ação de contato, um por área de conversão.
+   Secundário: contorno sobre fundo escuro, em todo o resto. */
 .btn {
-  position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 9px;
-  padding: 15px 26px;
-  border-radius: 11px;
+  gap: 10px;
+  min-height: 52px;
+  padding: 12px 24px;
+  border: 1.5px solid transparent;
+  border-radius: 99px;
   font-weight: 600;
-  font-size: 0.95rem;
-  line-height: 1;
-  min-height: 48px; /* alvo de toque confortável no celular */
-  transition: transform 0.25s var(--ease), box-shadow 0.25s var(--ease),
-    background 0.25s var(--ease), border-color 0.25s var(--ease), color 0.25s var(--ease);
+  line-height: 1.2;
+  text-align: center;
+  transition: transform 0.16s var(--ease), background 0.16s ease, border-color 0.16s ease,
+    box-shadow 0.2s ease, color 0.16s ease;
 }
 
 .btn svg {
   flex: none;
 }
 
-.btn--primary {
-  background: linear-gradient(180deg, #7fd2f7, var(--accent-strong));
-  color: var(--accent-dark);
-  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.45) inset, 0 8px 24px -8px var(--glow);
+.btn:active {
+  transform: scale(0.97);
 }
 
-.btn--primary:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.5) inset, 0 14px 34px -8px var(--glow);
-}
-
-.btn--primary:active {
-  transform: translateY(0);
-}
-
-.btn--ghost {
-  background: rgba(255, 255, 255, 0.02);
-  color: var(--text-primary);
-  border: 1px solid var(--line-strong);
-}
-
-.btn--ghost:hover {
-  border-color: var(--accent);
-  color: var(--accent);
-  background: rgba(111, 199, 242, 0.06);
+.btn:focus-visible {
+  border-radius: 99px;
 }
 
 .btn--lg {
-  padding: 17px 32px;
-  font-size: 1rem;
-  min-height: 54px;
+  min-height: 60px;
+  padding-inline: 28px;
+  font-size: 1.125rem;
 }
 
-/* ---------- Atmosfera de fundo ---------- */
-
-/* Grade tipo blueprint, esmaecida nas bordas */
-.grid-bg {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background-image: linear-gradient(var(--line-hair) 1px, transparent 1px),
-    linear-gradient(90deg, var(--line-hair) 1px, transparent 1px);
-  background-size: 64px 64px;
-  -webkit-mask-image: radial-gradient(120% 80% at 50% 0%, #000 20%, transparent 75%);
-  mask-image: radial-gradient(120% 80% at 50% 0%, #000 20%, transparent 75%);
+.btn--primary {
+  background: var(--cta);
+  color: var(--cta-ink);
+  box-shadow: 0 10px 26px -10px rgba(255, 180, 0, 0.5);
 }
 
-/* Ruído sutil: tira o aspecto "chapado" do fundo escuro */
-.noise {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  opacity: 0.035;
-  mix-blend-mode: overlay;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E");
+.btn--primary:active {
+  background: var(--cta-active);
 }
 
-/* Ponto pulsante de "status ativo" */
-.pulse {
-  position: relative;
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--accent);
-  flex: none;
+.btn--secondary {
+  background: rgba(16, 25, 53, 0.85);
+  border-color: var(--line-strong);
+  color: var(--text);
 }
 
-.pulse::after {
-  content: '';
-  position: absolute;
-  inset: -4px;
-  border-radius: 50%;
-  border: 1px solid var(--accent);
-  opacity: 0.55;
-  animation: ping 2.2s var(--ease) infinite;
+.btn--secondary:active {
+  background: var(--surface);
 }
 
-@keyframes ping {
-  0% {
-    transform: scale(0.6);
-    opacity: 0.7;
+@media (hover: hover) {
+  .btn--primary:hover {
+    background: var(--cta-hover);
+    transform: translateY(-1px);
+    box-shadow: 0 16px 32px -10px rgba(255, 180, 0, 0.6);
   }
-  80%,
-  100% {
-    transform: scale(1.5);
-    opacity: 0;
+
+  .btn--secondary:hover {
+    background: #1a2750;
+    border-color: var(--link);
+  }
+
+  .btn:active {
+    transform: scale(0.97);
   }
 }
 
-/* Animação de entrada das seções */
+/* ---------- Animação de entrada das seções ---------- */
 @keyframes fade-up {
   from {
     opacity: 0;
-    transform: translateY(26px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
+    transform: translateY(22px);
   }
 }
 
-.reveal {
+/* Anima texto e objetos, nunca a cena inteira: opacity e transform criam uma
+   camada própria e o palco passaria por cima do cabo. */
+.reveal > :not([data-fiber-scene], .support__modes),
+.reveal .scene__object {
   opacity: 0;
 }
 
-.reveal.is-visible {
-  animation: fade-up 0.75s var(--ease) forwards;
+.reveal.is-visible > :not([data-fiber-scene], .support__modes),
+.reveal.is-visible .scene__object {
+  opacity: 1;
+  animation: fade-up 0.6s var(--ease);
 }
 
-/* ============================================
-   BLINDAGEM MOBILE
-   Nada pode estourar a caixa nem invadir o vizinho.
-   ============================================ */
-
-/* Palavra longa (URL, e-mail, nome técnico) nunca alarga o pai */
-h1,
-h2,
-h3,
-p,
-li,
-summary,
-strong,
-small,
-span {
-  overflow-wrap: break-word;
-}
-
-.section-title,
-.hero__title,
-.contact__title {
-  text-wrap: balance;
-}
-
-/* Evita palavra órfã (uma sozinha na última linha) nos parágrafos. */
-p {
-  text-wrap: pretty;
-}
-
-/* Filhos de flex só encolhem se puderem: sem isto o texto força a largura
-   do contêiner e estoura o grid. É a causa mais comum de "invadir espaço". */
-.pline__txt,
-.channel span,
-.faq__item summary,
-.hero__trust li,
-.founder__body {
-  min-width: 0;
-}
-
-@media (max-width: 620px) {
-  /* Títulos podem usar a largura toda no celular */
-  .section-title,
-  .hero__title,
-  .contact__title {
-    max-width: none;
-  }
-}
-
-/* ---------- Acessibilidade: respeita quem prefere menos movimento ---------- */
+/* ---------- Respeita quem prefere menos movimento ---------- */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
-  .reveal,
-  .reveal.is-visible {
+
+  .reveal > :not([data-fiber-scene], .support__modes),
+  .reveal .scene__object,
+  .reveal.is-visible > :not([data-fiber-scene], .support__modes),
+  .reveal.is-visible .scene__object {
     opacity: 1;
     animation: none;
   }
-  .marquee__track {
-    animation: none !important;
-  }
-  .pulse::after {
-    animation: none;
-  }
+
   * {
     transition-duration: 0.01ms !important;
   }

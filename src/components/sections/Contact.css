@@ -1,137 +1,197 @@
 .contact {
-  position: relative;
-  overflow: hidden;
+  background: var(--bg-0);
   padding: var(--section-y) 0;
-  background: radial-gradient(900px 520px at 82% 0%, rgba(41, 120, 205, 0.3), transparent 62%),
-    var(--bg-deep);
-}
-
-.contact__card {
-  position: relative;
-  border-radius: 26px;
-  overflow: hidden;
-  background: linear-gradient(160deg, rgba(23, 44, 80, 0.9), rgba(10, 20, 36, 0.94));
-  border: 1px solid var(--line-strong);
-  box-shadow: 0 50px 100px -50px rgba(3, 10, 24, 0.95);
-  padding: clamp(32px, 5vw, 58px);
-}
-
-.contact__card::before {
-  content: '';
-  position: absolute;
-  top: -120px;
-  left: -80px;
-  width: 340px;
-  height: 340px;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(111, 199, 242, 0.16), transparent 65%);
-  pointer-events: none;
 }
 
 .contact__inner {
-  position: relative;
-  z-index: 1;
-}
-
-.contact__title {
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: clamp(1.8rem, 3.6vw, 2.7rem);
-  line-height: 1.12;
-  letter-spacing: -0.03em;
-  max-width: 20ch;
-}
-
-.contact__actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 13px;
-  margin-top: 30px;
-  align-items: center;
-}
-
-.contact__note {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 0.84rem;
-  color: var(--text-muted);
-}
-
-.contact__note svg {
-  color: var(--accent);
-  flex: none;
+  display: grid;
 }
 
 .contact__channels {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 14px;
-  margin-top: 38px;
-  padding-top: 32px;
-  border-top: 1px solid var(--line);
+  gap: 4px;
+  margin-top: 28px;
 }
 
-.channel {
+.contact__channels li {
   display: flex;
   align-items: center;
-  gap: 14px;
-  background: rgba(255, 255, 255, 0.03);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  padding: 16px 18px;
-  min-width: 0; /* impede que texto longo estoure o grid */
-  transition: border-color 0.3s var(--ease), transform 0.3s var(--ease),
-    background 0.3s var(--ease);
+  gap: 16px;
 }
 
-.channel:hover {
-  border-color: var(--line-strong);
-  transform: translateY(-3px);
-  background: rgba(111, 199, 242, 0.06);
+.contact__channels span {
+  width: 92px;
+  color: var(--text-soft);
 }
 
-.channel__icon {
-  flex: none;
-  display: grid;
-  place-items: center;
-  width: 38px;
-  height: 38px;
-  border-radius: 11px;
-  background: rgba(111, 199, 242, 0.1);
-  border: 1px solid var(--line-strong);
-  color: var(--accent);
-}
-
-.channel small {
-  display: block;
-  font-family: var(--font-mono);
-  font-size: 0.63rem;
-  color: var(--text-muted);
-  text-transform: uppercase;
-  letter-spacing: 0.14em;
-  margin-bottom: 2px;
-}
-
-.channel strong {
-  display: block;
-  font-size: 0.88rem;
+.contact__channels a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   font-weight: 600;
-  overflow-wrap: anywhere; /* e-mail longo quebra sem invadir */
+  overflow-wrap: anywhere;
 }
 
-@media (max-width: 860px) {
-  .contact__channels {
-    grid-template-columns: 1fr;
-  }
-
-  .contact__actions .btn {
-    width: 100%;
-  }
+.contact__channels a:hover {
+  color: var(--link);
 }
 
-@media (max-width: 620px) {
-  .contact__card {
-    border-radius: 20px;
+/* O respiro acima é do plugue: corredor do cabo (--fiber-drop) + conector */
+.order {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  gap: 26px;
+  margin-top: 178px;
+  padding: clamp(24px, 4vw, 44px) clamp(20px, 4vw, 44px);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+}
+
+.order fieldset {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  border: 0;
+  min-width: 0;
+}
+
+.order legend,
+.order__details span {
+  display: block;
+  margin-bottom: 14px;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.3rem;
+  line-height: 1.2;
+}
+
+.chip input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+
+.chip span {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 0 20px;
+  border-radius: 99px;
+  border: 1.5px solid var(--line-strong);
+  background: var(--bg-1);
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+}
+
+.chip span:hover {
+  border-color: var(--link);
+}
+
+.chip input:checked + span {
+  background: var(--blue);
+  border-color: var(--blue);
+  color: #fff;
+}
+
+.chip input:focus-visible + span {
+  outline: 3px solid var(--fiber);
+  outline-offset: 3px;
+}
+
+.order textarea {
+  display: block;
+  width: 100%;
+  padding: 16px 18px;
+  border-radius: 16px;
+  border: 1.5px solid var(--line-strong);
+  background: var(--bg-0);
+  color: var(--text);
+  font: inherit;
+  resize: vertical;
+}
+
+.order textarea::placeholder {
+  color: var(--text-soft);
+}
+
+.order__send {
+  width: 100%;
+}
+
+.order__note {
+  color: var(--text-soft);
+}
+
+/* Plugue LC: o ponto (0,0) é a entrada do cabo no topo do conector */
+.order__plug {
+  left: 62px;
+  top: -104px;
+  --fiber-in: top;
+  --fiber-drop: 34;
+  --fiber-lane: left;
+}
+
+.order__plug img {
+  position: absolute;
+  top: -6px;
+  left: 20px;
+  width: 112px;
+  max-width: none;
+  height: auto;
+  transform: rotate(90deg);
+  transform-origin: 0 0;
+  transition: filter 0.6s ease;
+}
+
+.order__plug.is-hot img {
+  filter: brightness(1.45) drop-shadow(0 0 10px rgba(47, 216, 255, 0.8));
+  transition-duration: 0.08s;
+}
+
+.order__socket {
+  position: absolute;
+  z-index: 3;
+  left: 32px;
+  top: -10px;
+  width: 60px;
+  height: 20px;
+  border-radius: 7px;
+  background: var(--bg-0);
+  border: 1.5px solid #4a72e0;
+  transition: border-color 0.6s ease, box-shadow 0.6s ease;
+}
+
+.order.is-hot .order__socket {
+  border-color: #a9f0ff;
+  box-shadow: 0 0 24px rgba(47, 216, 255, 0.55);
+  transition-duration: 0.08s;
+}
+
+@media (min-width: 1024px) {
+  .contact__inner {
+    grid-template-columns: 5fr 6fr;
+    column-gap: clamp(56px, 6vw, 96px);
+  }
+
+  .order {
+    margin-top: 40px;
+  }
+
+  .contact {
+    padding-top: calc(var(--section-y) + 30px);
+  }
+
+  .order__plug {
+    left: calc(100% - 90px);
+    --fiber-lane: right;
+  }
+
+  .order__socket {
+    left: auto;
+    right: 60px;
   }
 }

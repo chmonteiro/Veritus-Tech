@@ -1,0 +1,137 @@
+/* Camadas: fundo da seção < palco (0) < cabo e luz (1) < objeto e texto (2)
+   < conector (3). O cabo corre por cima do palco, entra no conector e segue
+   por trás do objeto. Nada entre a cena e o .fiber-root pode criar contexto
+   de empilhamento (transform, opacity, z-index), senão a ordem se perde. */
+.fiber-root {
+  position: relative;
+  overflow: clip;
+  --fiber-scale: 0.66;
+  --fiber-radius: 30;
+}
+
+.fiber,
+.fiber-light {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.fiber {
+  height: 100%;
+  max-width: none;
+}
+
+/* Margens por onde o cabo desce: metade do respiro lateral no celular,
+   44px para fora do conteúdo quando há espaço. */
+.fiber-lanes {
+  --edge: max(calc(var(--gutter) / 2), calc(50% - var(--container) / 2 + var(--gutter) - 44px));
+  position: absolute;
+  top: 0;
+  left: var(--edge);
+  right: var(--edge);
+  height: 0;
+  pointer-events: none;
+}
+
+.fiber path {
+  fill: none;
+  stroke-linejoin: round;
+}
+
+.fiber__halo {
+  stroke-linecap: round; /* sem isso o halo termina num corte reto no plugue */
+  stroke: var(--fiber);
+  stroke-opacity: 0.022;
+  stroke-width: calc(var(--w) * 1px * var(--fiber-scale));
+}
+
+/* Tubo de vidro: borda que pega luz, interior escuro */
+.fiber__rim {
+  stroke: #3560c9;
+  stroke-width: calc(16px * var(--fiber-scale));
+}
+
+.fiber__glass {
+  stroke: #0a1838;
+  stroke-width: calc(13px * var(--fiber-scale));
+}
+
+/* Núcleo aceso dentro do tubo */
+.fiber__bloom {
+  stroke: var(--fiber);
+  stroke-opacity: 0.45;
+  stroke-width: calc(8px * var(--fiber-scale));
+}
+
+.fiber__core {
+  stroke: #a5f0ff;
+  stroke-width: calc(3.2px * var(--fiber-scale));
+}
+
+.fiber__glint {
+  stroke: #dfeaff;
+  stroke-opacity: 0.42;
+  stroke-width: calc(1.4px * var(--fiber-scale));
+  transform: translate(calc(-4.6px * var(--fiber-scale)), calc(-4.6px * var(--fiber-scale)));
+}
+
+/* ---------- Conector ---------- */
+.port {
+  position: absolute;
+  z-index: 3;
+  width: 0;
+  height: 0;
+}
+
+.port__body {
+  position: absolute;
+  width: calc(46px * var(--fiber-scale));
+  height: calc(34px * var(--fiber-scale));
+  transform: translate(-50%, -50%) rotate(var(--port-turn, 0deg));
+  border-radius: calc(8px * var(--fiber-scale));
+  background: #101c3f;
+  border: 1.5px solid #4a72e0;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.5);
+  transition: border-color 0.6s ease, box-shadow 0.6s ease;
+}
+
+/* Janela por onde se vê a luz passar */
+.port__body::before {
+  content: '';
+  position: absolute;
+  inset: 50% auto auto 50%;
+  width: calc(24px * var(--fiber-scale));
+  height: calc(10px * var(--fiber-scale));
+  transform: translate(-50%, -50%);
+  border-radius: 99px;
+  background: #1c93bd;
+  transition: background 0.6s ease;
+}
+
+.port.is-hot .port__body {
+  border-color: #a9f0ff;
+  box-shadow: 0 0 0 4px rgba(47, 216, 255, 0.22), 0 0 26px rgba(47, 216, 255, 0.65);
+  transition-duration: 0.08s;
+}
+
+.port.is-hot .port__body::before {
+  background: #eafcff;
+  transition-duration: 0.08s;
+}
+
+@media (min-width: 720px) {
+  .fiber-root {
+    --fiber-scale: 0.82;
+    --fiber-radius: 44;
+  }
+}
+
+@media (min-width: 1024px) {
+  .fiber-root {
+    --fiber-scale: 1;
+    --fiber-radius: 56;
+  }
+}

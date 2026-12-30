@@ -1,131 +1,665 @@
-.solutions {
-  position: relative;
-  background: var(--bg-section);
+/* ---------- Patch panel ---------- */
+.doors {
+  background: var(--bg-0);
   padding: var(--section-y) 0;
-  overflow: hidden;
 }
 
-/* 8 cartões simples + 2 largos = 12 unidades, que fecham 4 linhas exatas.
-   Ver a nota em data/content.js antes de adicionar ou remover um serviço. */
-.solutions__grid {
+.doors__head {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 16px;
-  margin-top: 52px;
 }
 
-.card {
+/* Opaco e acima do cabo: por dentro do painel quem conduz a luz são as portas */
+.panel {
   position: relative;
-  background: var(--bg-card);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  padding: 26px 24px;
-  overflow: hidden;
-  transition: transform 0.3s var(--ease), border-color 0.3s var(--ease),
-    background 0.3s var(--ease), box-shadow 0.3s var(--ease);
+  z-index: 2;
+  margin-top: 72px;
+  padding: 16px;
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
 }
 
-/* Brilho que segue o cursor (--mx / --my vêm do componente) */
-.card::after {
+.panel__ports {
+  display: grid;
+  gap: 6px;
+}
+
+.door {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  height: 100%;
+  min-height: 76px;
+  padding: 12px;
+  border-radius: 16px;
+  transition: background 0.2s ease;
+}
+
+.door strong,
+.door small {
+  display: block;
+  line-height: 1.3;
+}
+
+.door strong {
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.door small {
+  margin-top: 4px;
+  font-size: 1rem;
+  color: var(--text-soft);
+}
+
+.door__socket {
+  position: relative;
+  flex: none;
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  background: var(--bg-0);
+  border: 2px solid var(--line-strong);
+  transition: border-color 0.5s ease calc(var(--i) * 70ms);
+}
+
+.door__socket::after {
   content: '';
   position: absolute;
   inset: 0;
-  border-radius: inherit;
-  pointer-events: none;
-  opacity: 0;
-  background: radial-gradient(
-    340px 180px at var(--mx, 50%) var(--my, 0%),
-    rgba(111, 199, 242, 0.13),
-    transparent 70%
-  );
-  transition: opacity 0.35s var(--ease);
+  margin: auto;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #1c93bd;
+  transition: background 0.5s ease calc(var(--i) * 70ms), box-shadow 0.5s ease calc(var(--i) * 70ms);
 }
 
-.card:hover {
-  transform: translateY(-5px);
-  border-color: var(--line-strong);
-  background: var(--bg-card-hover);
-  box-shadow: 0 26px 50px -30px rgba(3, 10, 24, 0.9);
+/* A luz entra pelo painel e acende as portas em sequência */
+.panel.is-hot .door__socket {
+  border-color: #5f8dff;
 }
 
-.card:hover::after {
-  opacity: 1;
+.panel.is-hot .door__socket::after {
+  background: #dff8ff;
+  box-shadow: 0 0 16px var(--fiber);
 }
 
-.card__top {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  margin-bottom: 18px;
+.door:focus-visible,
+.door:active {
+  background: var(--blue-deep);
 }
 
-.card__icon {
+@media (hover: hover) {
+  .door:hover {
+    background: var(--blue-deep);
+  }
+
+  .door:hover .door__socket::after {
+    background: #dff8ff;
+  }
+}
+
+/* Celular: o painel é alto, então o cabo entra por cima e sai por baixo */
+.panel__in {
+  left: 56px;
+  top: 0;
+  --fiber-in: top;
+  --fiber-drop: 38;
+  --fiber-lane: left;
+  --port-turn: 90deg;
+}
+
+.panel__out {
+  left: calc(100% - 56px);
+  top: calc(100% - 26px); /* dentro do painel: o trecho interno fica escondido */
+  --fiber-out: bottom;
+  --port-turn: 90deg;
+}
+
+/* o corpo do conector fica na borda, onde o cabo aparece */
+.panel__out .port__body {
+  margin-top: 26px;
+}
+
+@media (min-width: 720px) {
+  .panel__ports {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (min-width: 1024px) {
+  .doors__head {
+    grid-template-columns: 1fr 400px;
+    align-items: end;
+    justify-content: space-between;
+  }
+
+  .panel {
+    padding: 22px 26px;
+  }
+
+  .panel__ports {
+    grid-template-columns: repeat(7, 1fr);
+  }
+
+  .door {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 18px;
+    padding: 18px 14px 22px;
+  }
+
+  .door__socket {
+    width: 68px;
+    height: 68px;
+    border-radius: 16px;
+  }
+
+  .door__socket::after {
+    width: 16px;
+    height: 16px;
+  }
+
+  .panel__in,
+  .panel__out {
+    top: 50%;
+    --port-turn: 0deg;
+  }
+
+  .panel__in {
+    left: 0;
+    --fiber-in: left;
+    --fiber-drop: 0;
+  }
+
+  .panel__out {
+    left: 100%;
+    --fiber-out: right;
+  }
+
+  .panel__out .port__body {
+    margin-top: 0;
+  }
+}
+
+/* ---------- Capítulos ---------- */
+.chapter {
+  padding: var(--section-y) 0;
+  background: var(--chapter, var(--bg-1));
+}
+
+.chapter--servidores,
+.chapter--suporte,
+.chapter--web {
+  --chapter: var(--bg-0);
+}
+
+.chapter--ambientes {
+  --chapter: var(--bg-2);
+}
+
+/* Intensidades de azul diferentes: nem todo palco grita */
+.chapter--ambientes,
+.chapter--consultoria {
+  --stage: #13214d;
+  --stage-line: #24387a;
+}
+
+.chapter--servidores,
+.chapter--treinamento {
+  --stage: var(--blue-deep);
+  --stage-line: #2f56e0;
+}
+
+.chapter--seguranca,
+.chapter--web {
+  --stage: var(--surface);
+}
+
+.chapter__inner {
   display: grid;
-  place-items: center;
-  width: 42px;
-  height: 42px;
-  border-radius: 12px;
-  flex: none;
-  background: linear-gradient(150deg, rgba(111, 199, 242, 0.16), rgba(111, 199, 242, 0.03));
-  border: 1px solid var(--line-strong);
-  color: var(--accent);
-  transition: box-shadow 0.3s var(--ease);
+  gap: 32px;
 }
 
-.card:hover .card__icon {
-  box-shadow: 0 0 26px -8px var(--glow);
-}
-
-.card h3 {
+.chapter__name {
   font-family: var(--font-display);
   font-weight: 600;
-  font-size: 1.05rem;
-  line-height: 1.28;
-  letter-spacing: -0.02em;
-  margin-bottom: 9px;
+  font-size: clamp(1.06rem, 1.6vw, 1.3rem);
+  line-height: 1.25;
+  color: var(--link);
+  margin-bottom: 14px;
 }
 
-.card p {
-  font-size: 0.89rem;
-  color: var(--text-secondary);
+.point h4 {
+  font-size: 1rem;
+  font-weight: 600;
 }
 
-/* Cartão de destaque: ocupa 2 colunas */
-.card--wide {
-  grid-column: span 2;
-  background: linear-gradient(140deg, #132747, #101f38);
+.point p {
+  margin-top: 6px;
+  max-width: 34em;
+  color: var(--text-soft);
 }
 
-.card--wide h3 {
-  font-size: 1.3rem;
-  max-width: 22ch;
+.chapter__head .point {
+  margin-top: 24px;
 }
 
-.card--wide p {
-  max-width: 52ch;
-  font-size: 0.95rem;
+.chapter__answer {
+  display: grid;
+  gap: 24px;
+  justify-items: start;
 }
 
-/* Tablet: 2 colunas (o cartão largo passa a ocupar a linha inteira) */
-@media (max-width: 980px) {
-  .solutions__grid {
-    grid-template-columns: repeat(2, 1fr);
+.stack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 22px;
+  color: var(--text-soft);
+}
+
+.stack li {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.chapter--ambientes .scene {
+  --object: 640px;
+}
+
+.chapter--servidores .scene {
+  --object: 520px;
+}
+
+.chapter--treinamento .scene,
+.chapter--consultoria .scene {
+  --object: 620px;
+}
+
+/* Site: o cabo passa pela faixa livre abaixo das telas */
+@media (max-width: 1023px) {
+  .chapter--web .scene {
+    --port-y: calc(94% - 24px);
   }
 }
 
-/* Mobile: 1 coluna */
-@media (max-width: 620px) {
-  .solutions__grid {
-    grid-template-columns: 1fr;
+@media (min-width: 1024px) {
+  /* Objeto numa coluna, texto na outra. O cabo desce pela coluna do objeto,
+     que não tem nada abaixo do palco até o fim da seção. */
+  .chapter--right .chapter__inner,
+  .chapter--left .chapter__inner {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    grid-template-areas: 'head scene' 'answer scene';
+    grid-template-rows: auto 1fr;
+    column-gap: clamp(56px, 6vw, 96px);
   }
 
-  .card--wide {
-    grid-column: span 1;
+  .chapter--left .chapter__inner {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    grid-template-areas: 'scene head' 'scene answer';
+  }
+
+  .chapter--right .chapter__head,
+  .chapter--left .chapter__head {
+    grid-area: head;
+  }
+
+  .chapter--right .chapter__answer,
+  .chapter--left .chapter__answer {
+    grid-area: answer;
+  }
+
+  .chapter--right .scene,
+  .chapter--left .scene {
+    grid-area: scene;
+    align-self: center;
+    min-height: 520px;
+  }
+
+  .chapter--right .scene,
+  .chapter--left .scene {
+    --object: 92%;
+  }
+
+  .chapter--servidores .scene {
+    --object: 82%;
+  }
+
+  .chapter--treinamento .scene,
+  .chapter--consultoria .scene {
+    --object: 96%;
+  }
+
+  /* Ambientes: palco na largura toda, texto acima e abaixo */
+  .chapter--ambientes .chapter__head {
+    display: grid;
+    grid-template-columns: 1fr 380px;
+    column-gap: 80px;
+  }
+
+  .chapter--ambientes .chapter__name {
+    grid-column: 1 / -1;
+  }
+
+  .chapter--ambientes .chapter__head .point {
+    margin-top: 8px;
+  }
+
+  .chapter--ambientes .scene {
+    --object: 900px;
+    --port-y: 52%;
+  }
+
+  .chapter--ambientes .chapter__answer {
+    grid-template-columns: 1fr 1fr auto;
+    gap: 60px;
+    align-items: start;
   }
 }
 
-@media (max-width: 420px) {
-  .card {
-    padding: 22px 20px;
+/* ---------- Suporte ---------- */
+.support {
+  display: grid;
+  gap: 40px;
+}
+
+.support__head {
+  display: grid;
+  gap: 24px;
+}
+
+.support__modes {
+  position: relative;
+  display: grid;
+  gap: 48px;
+}
+
+.mode h4 {
+  margin-top: 20px;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(1.5rem, 2.4vw, 2rem);
+  line-height: 1.15;
+}
+
+.mode p {
+  margin-top: 6px;
+  max-width: 30em;
+  color: var(--text-soft);
+}
+
+.scene--mode {
+  height: 280px;
+}
+
+.scene--mode .scene__object {
+  width: auto;
+  height: 250px;
+  max-width: 78%;
+  object-fit: contain;
+}
+
+.scene--mode-0 {
+  --stage: var(--blue-deep);
+  --stage-line: #2f56e0;
+}
+
+.support__foot {
+  display: grid;
+  gap: 22px;
+  justify-items: start;
+}
+
+.support__foot p {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(1.25rem, 1.8vw, 1.5rem);
+  line-height: 1.25;
+  max-width: 24em;
+}
+
+.support__splitter,
+.mode__branch {
+  display: none;
+}
+
+.splitter {
+  position: absolute;
+  width: 48px;
+  height: 66px;
+  transform: translate(-50%, -50%);
+  border-radius: 12px;
+  background: #101c3f;
+  border: 1.5px solid #4a72e0;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.5);
+  transition: border-color 0.6s ease, box-shadow 0.6s ease;
+}
+
+.splitter::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #1c93bd;
+  transition: background 0.6s ease;
+}
+
+.support__splitter.is-hot .splitter {
+  border-color: #a9f0ff;
+  box-shadow: 0 0 0 4px rgba(47, 216, 255, 0.2), 0 0 28px rgba(47, 216, 255, 0.6);
+  transition-duration: 0.08s;
+}
+
+.support__splitter.is-hot .splitter::after {
+  background: #eafcff;
+  transition-duration: 0.08s;
+}
+
+/* Tablet: os dois palcos lado a lado, um ligado ao outro em linha reta */
+@media (min-width: 720px) {
+  .support__modes {
+    grid-template-columns: 1fr 1fr;
+    gap: 44px;
   }
+
+  .scene--mode-0 .port--in {
+    left: var(--port-inset);
+    --fiber-in: left;
+  }
+
+  .scene--mode-0 .port--out {
+    left: calc(100% - var(--port-inset));
+    --fiber-out: right;
+  }
+}
+
+/* Desktop: o cabo desce pelo vão central, entra no divisor e se separa */
+@media (min-width: 1024px) {
+  .support__head,
+  .support__foot {
+    grid-template-columns: 1fr 1fr;
+    column-gap: 120px;
+    align-items: end;
+  }
+
+  .support__foot {
+    align-items: center;
+  }
+
+  .support__foot .btn {
+    justify-self: end;
+  }
+
+  .support__modes {
+    gap: 120px;
+    padding-top: 56px;
+  }
+
+  .scene--mode {
+    height: 400px;
+  }
+
+  .scene--mode .scene__object {
+    height: 370px;
+  }
+
+  .scene--mode .port--in,
+  .scene--mode .port--out {
+    display: none;
+  }
+
+  .support__splitter,
+  .mode__branch {
+    display: block;
+  }
+
+  .support__splitter {
+    left: 50%;
+    top: 24px;
+    --fiber-in: top;
+    --fiber-out: bottom;
+  }
+
+  .scene .mode__branch {
+    top: 46%;
+  }
+
+  .scene--mode-0 .mode__branch {
+    left: calc(100% - var(--port-inset));
+  }
+
+  .scene--mode-1 .mode__branch {
+    left: var(--port-inset);
+  }
+}
+
+/* ---------- Tela ilustrativa ---------- */
+.preview {
+  position: relative;
+  z-index: 2;
+  width: min(100%, 620px);
+  padding: 8% 26px 76px; /* embaixo passa o cabo, livre das telas */
+  color: #0b1226;
+}
+
+.preview__browser {
+  overflow: hidden;
+  border-radius: 14px;
+  background: #e9eefc;
+  box-shadow: 0 26px 50px rgba(0, 0, 0, 0.5);
+}
+
+.preview__bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 14px;
+  background: #cdd8f5;
+}
+
+.preview__bar i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #7f8db3;
+}
+
+.preview__bar span {
+  margin-left: 10px;
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.preview__page {
+  padding: 16px;
+}
+
+.preview__hero {
+  position: relative;
+  overflow: hidden;
+  border-radius: 12px;
+  background: var(--blue-deep);
+  color: #fff;
+  padding: 22px 20px;
+}
+
+.preview__hero b {
+  display: block;
+  max-width: 9em;
+  font-family: var(--font-display);
+  font-size: clamp(1.1rem, 2.4vw, 1.7rem);
+  line-height: 1.1;
+}
+
+.preview__hero em {
+  display: inline-block;
+  margin-top: 14px;
+  padding: 7px 14px;
+  border-radius: 99px;
+  background: #fff;
+  color: #0b1226;
+  font: 600 13px/1.3 var(--font-body);
+}
+
+.preview__hero img {
+  position: absolute;
+  right: -4%;
+  bottom: -14%;
+  width: 50%;
+  height: auto;
+}
+
+.preview__cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.preview__cards img,
+.preview__phone > img {
+  width: 100%;
+  height: 92px;
+  padding: 10px;
+  object-fit: contain;
+  border-radius: 10px;
+  background: #cdd8f5;
+}
+
+.preview__phone {
+  position: absolute;
+  right: 0;
+  bottom: 62px;
+  width: 27%;
+  min-width: 112px;
+  display: grid;
+  gap: 8px;
+  padding: 10px;
+  border-radius: 24px;
+  background: #e9eefc;
+  border: 6px solid #05070f;
+  box-shadow: 0 22px 40px rgba(0, 0, 0, 0.55);
+}
+
+.preview__phone .preview__hero {
+  padding: 14px 10px;
+}
+
+.preview__phone .preview__hero b {
+  font-size: clamp(0.8rem, 2vw, 0.95rem);
+}
+
+.preview__phone .preview__hero em {
+  font-size: 11px;
+  padding: 5px 7px;
+  white-space: nowrap;
+}
+
+.preview__phone > img {
+  height: 62px;
 }

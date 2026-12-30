@@ -1,29 +1,29 @@
 import Header from './components/layout/Header.jsx';
 import Footer from './components/layout/Footer.jsx';
 import StickyCta from './components/layout/StickyCta.jsx';
+import Fiber from './components/fiber/Fiber.jsx';
 import Hero from './components/sections/Hero.jsx';
-import ValuesMarquee from './components/sections/ValuesMarquee.jsx';
+import About from './components/sections/About.jsx';
 import Solutions from './components/sections/Solutions.jsx';
 import Values from './components/sections/Values.jsx';
-import About from './components/sections/About.jsx';
-import Audience from './components/sections/Audience.jsx';
+import Process from './components/sections/Process.jsx';
 import Faq from './components/sections/Faq.jsx';
 import Contact from './components/sections/Contact.jsx';
 
-/* A ordem conta a história: o que fazemos, no que acreditamos, quem somos,
-   para quem, dúvidas e por fim o contato. Os fundos das seções alternam
-   nessa mesma sequência, então mover uma seção pede conferir as cores. */
+/* A fibra liga os conectores na ordem em que aparecem aqui. Mover uma seção
+   refaz o caminho sozinho; cada bloco com conector precisa de
+   data-fiber-block (o cabo troca de margem no respiro do fim do bloco). */
 export default function App() {
   return (
     <>
       <Header />
-      <main>
+      <main className="fiber-root">
+        <Fiber />
         <Hero />
-        <ValuesMarquee />
+        <About />
         <Solutions />
         <Values />
-        <About />
-        <Audience />
+        <Process />
         <Faq />
         <Contact />
       </main>

@@ -5,86 +5,12 @@
  * em data/content.js (campo `icon`).
  */
 const paths = {
-  network: (
-    <path d="M5 12.5a10 10 0 0 1 14 0M2 9a15 15 0 0 1 20 0M8.5 16a5 5 0 0 1 7 0M12 20h.01" />
-  ),
-  server: (
-    <>
-      <rect x="2" y="3" width="20" height="7" rx="2" />
-      <rect x="2" y="14" width="20" height="7" rx="2" />
-      <path d="M6 6.5h.01M6 17.5h.01" />
-    </>
-  ),
-  wrench: (
-    <>
-      <path d="M14.5 6a4 4 0 0 0 5 5l-8.5 8.5a2.5 2.5 0 0 1-3.5-3.5L14.5 6Z" />
-      <path d="M14.5 6 18 2.5" />
-    </>
-  ),
-  headset: (
-    <>
-      <path d="M4 13a8 8 0 0 1 16 0" />
-      <rect x="2.5" y="13" width="4" height="6" rx="2" />
-      <rect x="17.5" y="13" width="4" height="6" rx="2" />
-    </>
-  ),
-  chart: <path d="M4 20V10M10 20V4M16 20v-7M22 20H2" />,
-  code: <path d="m8 8-4 4 4 4M16 8l4 4-4 4M13.5 5.5l-3 13" />,
-  puzzle: <path d="M9 3h6v3a2 2 0 1 0 4 0h2v6h-3a2 2 0 1 0 0 4h3v5H5V3h4Z" />,
-  shield: (
-    <>
-      <path d="M12 3 4 6.5v5c0 5 3.4 8.4 8 9.5 4.6-1.1 8-4.5 8-9.5v-5L12 3Z" />
-      <path d="m9 12 2 2 4-4" />
-    </>
-  ),
-  clock: (
-    <>
-      <path d="M12 7v5l3 2" />
-      <circle cx="12" cy="12" r="9" />
-    </>
-  ),
-  users: (
-    <>
-      <circle cx="9" cy="8" r="3.5" />
-      <path d="M2.5 20a6.5 6.5 0 0 1 13 0" />
-      <path d="M16 5.5a3.5 3.5 0 0 1 0 7M17 15a6.5 6.5 0 0 1 4.5 5" />
-    </>
-  ),
   check: <path d="M20 6 9 17l-5-5" />,
-  mail: (
-    <>
-      <rect x="2.5" y="4.5" width="19" height="15" rx="2.5" />
-      <path d="m3 7 9 6 9-6" />
-    </>
-  ),
-  instagram: (
-    <>
-      <rect x="3" y="3" width="18" height="18" rx="5" />
-      <circle cx="12" cy="12" r="4" />
-      <circle cx="17.2" cy="6.8" r="1.2" fill="currentColor" stroke="none" />
-    </>
-  ),
   phone: (
     <path d="M6.5 3h3l1.5 4-2 1.5a12 12 0 0 0 5.5 5.5L16 12l4 1.5v3a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 3 6.2 2 2 0 0 1 5 4h1.5Z" />
   ),
 
   // Valores da marca
-  eye: (
-    <>
-      <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z" />
-      <circle cx="12" cy="12" r="3" />
-    </>
-  ),
-  award: (
-    <>
-      <circle cx="12" cy="8" r="5" />
-      <path d="M8.5 12.5 7 21l5-2.5L17 21l-1.5-8.5" />
-    </>
-  ),
-  bulb: (
-    <path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.3 1 2.5h6c0-1.2.3-1.8 1-2.5A6 6 0 0 0 12 3Z" />
-  ),
-  pulse: <path d="M2 12h4l3 8 4-16 3 8h6" />,
 };
 
 export default function Icon({ name, size = 19, strokeWidth = 1.8 }) {

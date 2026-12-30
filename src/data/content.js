@@ -24,7 +24,8 @@ export const site = {
 /* Perfil de SEO da empresa, exibido no bloco discreto do rodapé.
    É conteúdo real e rastreável pelo Google (não texto oculto de spam):
    reforça as palavras-chave e o contexto local de forma honesta.
-   `region` é inferido do DDD 11 (São Paulo), confirmar antes de publicar. */
+   Área de atendimento, suporte 24/7 e diagnóstico sem custo confirmados
+   pelo cliente em 12/2026. */
 export const seo = {
   label: 'SEO',
   heading: 'Veritus Tech: infraestrutura de TI e desenvolvimento web',
@@ -42,210 +43,219 @@ export const seo = {
   coverage: 'Atendimento remoto para todo o Brasil e presencial em São Paulo e região.',
 };
 
-/* Menu do topo (desktop). O menu mobile mostra estes itens + os de `navExtra`,
-   porque na vertical sobra espaço. No desktop a barra tem largura limitada. */
+/* Menu do topo (desktop) e menu mobile. Os ids são os das seções. */
 export const nav = [
-  { label: 'Soluções', href: '#solucoes' },
-  { label: 'Valores', href: '#nossos-valores' },
   { label: 'Quem somos', href: '#quem-somos' },
-  { label: 'Para quem', href: '#para-quem' },
-  { label: 'Contato', href: '#contato' },
+  { label: 'Soluções', href: '#solucoes' },
+  { label: 'Diferenciais', href: '#diferenciais' },
+  { label: 'Como funciona', href: '#como-funciona' },
+  { label: 'Dúvidas', href: '#duvidas' },
 ];
 
-export const navExtra = [{ label: 'Dúvidas', href: '#duvidas' }];
-
 export const hero = {
-  eyebrow: 'Infraestrutura de TI',
   title: 'Soluções reais,',
   titleAccent: 'resultados verdadeiros',
   description:
     'A Veritus Tech estrutura, configura e mantém a infraestrutura de TI da sua empresa. Sem excessos e sem promessas irreais, só o que garante estabilidade, segurança e desempenho no dia a dia.',
   ctaPrimary: 'Falar com um especialista',
   ctaSecondary: 'Ver soluções',
-  reassurance: 'Conversa inicial sem compromisso: você entende o cenário antes de decidir.',
-  trust: [
-    'Atendimento remoto e presencial',
-    'Suporte contínuo',
-    'Soluções sob medida',
-  ],
-  // Painel lateral do hero: retrato do ambiente que o cliente passa a ter.
-  panel: {
-    title: 'ambiente_do_cliente',
-    status: 'estável',
-    lines: [
-      { icon: 'server', title: 'Servidores', detail: 'Configurados e monitorados', tag: 'ok' },
-      { icon: 'network', title: 'Rede corporativa', detail: 'Estruturada para crescer', tag: 'ok' },
-      { icon: 'shield', title: 'Segurança da informação', detail: 'Continuidade como critério', tag: 'ativo' },
-      { icon: 'clock', title: 'Suporte contínuo', detail: 'Acompanhamento permanente', tag: '24/7' },
-    ],
-    footLabel: 'Diagnóstico inicial',
-    footValue: 'Sem custo',
-  },
+  reassurance: 'Diagnóstico inicial sem custo: você entende o cenário antes de decidir.',
+  trust: ['Atendimento remoto e presencial', 'Suporte 24/7', 'Soluções sob medida'],
+  image: { src: '/img/rack.webp', width: 647, height: 1455, alt: 'Rack de rede com patch panel, switch e servidores' },
 };
 
-/* Os cinco valores da marca, usados em dois lugares a partir daqui:
-   a faixa animada do topo (ValuesMarquee, usa title + detail) e a seção
-   "Nossos Valores" (usa title + icon + description; `featured` marca o
-   card de destaque em largura cheia). Fonte única, sem duplicar texto. */
-export const values = [
-  {
-    title: 'Transparência',
-    detail: 'em cada etapa',
-    icon: 'eye',
-    featured: true,
-    description:
-      'Você sabe o que está sendo feito, quando e por quê. Sem letra miúda e sem surpresa na fatura: cada etapa é acordada antes de acontecer.',
-  },
-  {
-    title: 'Segurança',
-    detail: 'da informação',
-    icon: 'shield',
-    description:
-      'Cada decisão pensa primeiro em não te deixar exposto. Seus dados e sua operação protegidos por padrão.',
-  },
-  {
-    title: 'Excelência',
-    detail: 'técnica',
-    icon: 'award',
-    description:
-      'Nada entregue pela metade. O trabalho só termina quando funciona de verdade no seu dia a dia.',
-  },
-  {
-    title: 'Inovação',
-    detail: 'constante',
-    icon: 'bulb',
-    description:
-      'A ferramenta certa para o problema real, não o modismo da vez. Tecnologia a serviço do resultado.',
-  },
-  {
-    title: 'Compromisso',
-    detail: 'com cada cliente',
-    icon: 'pulse',
-    description:
-      'A gente não some depois da entrega. Suporte contínuo para manter tudo de pé enquanto você cresce.',
-  },
-];
-
-export const valuesSection = {
-  eyebrow: 'Nossos valores',
-  title: 'Os cinco valores que sustentam cada entrega',
-  lead: 'Não é discurso de parede. É como a gente decide, prioriza e responde, inclusive quando algo dá errado.',
-};
-
-/* `wide` faz o cartão ocupar 2 colunas. São 8 cartões simples + 2 largos =
-   12 unidades, que fecham exatamente 4 linhas no grid de 3 colunas.
-   Ao adicionar ou remover um serviço, refaça essa conta para não sobrar buraco. */
+/* Porta de entrada das soluções: o visitante escolhe pelo problema.
+   Cada item de `solutions.items` traz o próprio problema em `door`. */
 export const solutions = {
-  eyebrow: 'O que você encontra na Veritus',
-  title: 'Soluções de infraestrutura de ponta a ponta',
-  lead: 'Do diagnóstico ao suporte contínuo, cada entrega é pensada para a realidade do seu negócio.',
+  title: 'O que está travando a sua empresa?',
+  lead: 'Escolha uma porta. Cada uma leva a uma solução, e todas fazem parte da mesma estrutura.',
+  problemLabel: 'O problema',
+  solutionLabel: 'Como resolvemos',
+  /* `topic` completa a mensagem do WhatsApp: "gostaria de falar sobre ...".
+     `layout` e as imagens são tratados em sections/Solutions.jsx. */
   items: [
     {
-      icon: 'network',
-      wide: true,
-      title: 'Estruturação de ambientes corporativos',
-      description: 'Redes, estações e servidores organizados para crescer sem retrabalho.',
+      id: 'ambientes',
+      door: 'A rede cai ou engasga',
+      short: 'Ambientes corporativos',
+      name: 'Estruturação de ambientes corporativos',
+      title: 'A empresa cresceu. A rede ficou para trás.',
+      problem:
+        'Cabo improvisado, Wi-Fi instável e estação sem padrão. Cada contratação nova vira mais retrabalho.',
+      solution:
+        'Redes, estações e servidores organizados em um só desenho, da instalação ao acompanhamento.',
+      benefits: [
+        'Estrutura pronta para crescer sem retrabalho',
+        'O que já funciona é aproveitado',
+        'Implantação e manutenção sempre em ordem',
+      ],
+      cta: 'Organizar minha rede',
+      topic: 'a rede e o ambiente da minha empresa',
+      image: { src: '/img/rede.webp', width: 1348, height: 951, alt: 'Maquete de escritório com estações de trabalho, sala de reunião e sala técnica' },
     },
     {
-      icon: 'server',
-      title: 'Configuração de servidores',
-      description: 'Ambientes preparados para rodar de forma estável, segura e previsível.',
+      id: 'servidores',
+      door: 'O servidor trava e tudo para',
+      short: 'Servidores',
+      name: 'Configuração de servidores',
+      title: 'Servidor não pode ser surpresa.',
+      problem: 'Quando o servidor trava, sistema, arquivos e atendimento param juntos.',
+      solution:
+        'Ambientes preparados para rodar de forma estável, segura e previsível, em nuvem ou on-premise.',
+      benefits: [
+        'Operação previsível no dia a dia',
+        'Nuvem ou on-premise, conforme o seu cenário',
+        'Virtualização com Linux e Docker',
+      ],
+      cta: 'Falar sobre meu servidor',
+      topic: 'o servidor da minha empresa',
+      image: { src: '/img/servidor.webp', width: 959, height: 976, alt: 'Servidor em vista explodida: tampa, discos, ventoinhas, placa e chassi' },
     },
     {
-      icon: 'wrench',
-      title: 'Implantação e manutenção',
-      description: 'Da instalação ao acompanhamento, com a estrutura sempre em ordem.',
+      id: 'seguranca',
+      door: 'Tenho medo de perder dados',
+      short: 'Segurança e estabilidade',
+      name: 'Segurança e estabilidade',
+      title: 'Proteção antes do susto.',
+      problem: 'Dado exposto ou sistema fora do ar custa tempo, dinheiro e a confiança do seu cliente.',
+      solution:
+        'Proteção da informação e continuidade entram como critério de projeto, não como item extra no fim.',
+      benefits: ['Dados e operação protegidos por padrão', 'Continuidade pensada desde o desenho'],
+      cta: 'Proteger minha operação',
+      topic: 'a segurança da minha operação',
+      image: { src: '/img/cofre.webp', width: 943, height: 700, alt: 'Cofre aberto com módulos de servidor protegidos dentro' },
     },
     {
-      icon: 'headset',
-      title: 'Atendimento remoto e presencial',
-      description: 'Resposta pelo canal que resolve mais rápido, sem burocracia.',
+      id: 'suporte',
+      door: 'Ninguém responde quando preciso',
+      short: 'Suporte contínuo',
+      name: 'Suporte contínuo, remoto e presencial',
+      title: 'Perto, mesmo à distância.',
+      problem:
+        'Chamado parado é equipe parada. E o fornecedor que some depois da entrega deixa o problema com você.',
+      solution: 'Suporte 24 horas, 7 dias por semana, para evitar a parada antes que ela aconteça.',
+      modes: [
+        {
+          title: 'Remoto',
+          text: 'Muita coisa se resolve à distância, em todo o Brasil.',
+          image: { src: '/img/laptop.webp', width: 957, height: 743, alt: 'Notebook com headset de atendimento' },
+        },
+        {
+          title: 'Presencial',
+          text: 'Quando o ambiente exige verificação no local, a visita faz parte do processo. São Paulo e região.',
+          image: { src: '/img/maleta.webp', width: 910, height: 952, alt: 'Maleta técnica aberta com testador de fibra e ferramentas' },
+        },
+      ],
+      cta: 'Pedir atendimento',
+      topic: 'suporte para a minha empresa',
     },
     {
-      icon: 'chart',
-      title: 'Consultoria',
-      description: 'Análise técnica independente para você decidir com base no que faz sentido.',
+      id: 'consultoria',
+      door: 'Não sei o que vale comprar',
+      short: 'Consultoria',
+      name: 'Consultoria e soluções sob medida',
+      title: 'Antes de comprar, entenda.',
+      problem: 'Comprar equipamento ou fechar pacote sem diagnóstico é pagar pelo que você não precisa.',
+      solution:
+        'Análise técnica independente do seu cenário real. Nada de pacote fechado: você decide com base no que faz sentido.',
+      benefits: [
+        'Diagnóstico inicial sem custo',
+        'Escopo acordado antes da execução',
+        'O que já funciona é aproveitado',
+      ],
+      cta: 'Pedir um diagnóstico',
+      topic: 'um diagnóstico da minha estrutura',
+      image: { src: '/img/bandeja.webp', width: 1402, height: 884, alt: 'Bandeja com encaixe sob medida para cada equipamento de rede' },
     },
     {
-      icon: 'code',
-      wide: true,
-      title: 'Desenvolvimento web',
+      id: 'web',
+      door: 'Meu site não traz contato',
+      short: 'Desenvolvimento web',
+      name: 'Desenvolvimento web',
+      title: 'Um site que trabalha por você.',
+      problem: 'Site lento, que não aparece na busca e não leva a contato é custo, não canal de venda.',
+      solution: 'Construímos para carregar rápido, aparecer na busca e transformar visita em contato.',
+      benefits: ['Sites institucionais', 'E-commerce', 'Landing pages de alta conversão'],
+      cta: 'Criar meu site',
+      topic: 'a criação de um site',
+      stack: [
+        { name: 'React', logo: 'react' },
+        { name: 'Node.js', logo: 'node' },
+        { name: 'Express', logo: 'express' },
+        { name: 'MongoDB', logo: 'mongodb' },
+        { name: 'Python', logo: 'python' },
+      ],
+    },
+    {
+      id: 'treinamento',
+      door: 'A equipe não usa direito',
+      short: 'Treinamento',
+      name: 'Treinamento para equipe',
+      title: 'Tecnologia boa é a que o time usa.',
+      problem: 'Ferramenta mal usada vira chamado. Chamado repetido vira tempo perdido.',
+      solution: 'Seu time usando bem o ambiente e abrindo menos chamados.',
+      solutionLabel: 'O que você ganha',
+      cta: 'Treinar minha equipe',
+      topic: 'treinamento para a minha equipe',
+      image: { src: '/img/mesa.webp', width: 1099, height: 852, alt: 'Mesa de treinamento com quatro notebooks' },
+    },
+  ],
+};
+
+/* Os cinco valores, na ordem das camadas de um cabo de fibra: do núcleo para
+   fora. `layer` nomeia a camada desenhada em sections/Values.jsx. */
+export const values = {
+  title: 'Os cinco valores que sustentam cada entrega',
+  lead: 'Uma fibra só leva luz porque cada camada faz a sua parte. É assim que a gente decide, prioriza e responde, inclusive quando algo dá errado.',
+  items: [
+    {
+      layer: 'Núcleo',
+      title: 'Transparência',
       description:
-        'Sites institucionais, e-commerce e landing pages de alta conversão, construídos para carregar rápido, aparecer na busca e transformar visita em contato.',
+        'Você sabe o que está sendo feito, quando e por quê. Sem letra miúda e sem surpresa na fatura.',
     },
     {
-      icon: 'puzzle',
-      title: 'Soluções sob medida',
-      description: 'Nada de pacote fechado: o desenho parte do seu cenário real.',
+      layer: 'Casca',
+      title: 'Segurança',
+      description: 'Cada decisão pensa primeiro em não te deixar exposto.',
     },
     {
-      icon: 'shield',
-      title: 'Segurança e estabilidade',
-      description: 'Proteção da informação e continuidade como critério de projeto.',
+      layer: 'Revestimento',
+      title: 'Excelência',
+      description: 'O trabalho só termina quando funciona de verdade no seu dia a dia.',
     },
     {
-      icon: 'clock',
-      title: 'Suporte contínuo',
-      description: 'Acompanhamento permanente para evitar a parada antes que ela aconteça.',
+      layer: 'Fios de sustentação',
+      title: 'Compromisso',
+      description: 'A gente não some depois da entrega. Suporte contínuo enquanto você cresce.',
     },
     {
-      icon: 'users',
-      title: 'Treinamento para equipe',
-      description: 'Seu time usando bem o ambiente e abrindo menos chamados.',
+      layer: 'Capa',
+      title: 'Inovação',
+      description: 'A ferramenta certa para o problema real, não o modismo da vez.',
     },
+  ],
+};
+
+export const process = {
+  title: 'Do primeiro contato ao suporte contínuo',
+  lead: 'Cada etapa é acordada antes de acontecer.',
+  steps: [
+    { title: 'Diagnóstico', text: 'Sem custo. Entendemos a estrutura que você já tem.' },
+    { title: 'Visita ao local', text: 'Quando o ambiente pede, verificamos de perto.' },
+    { title: 'Planejamento', text: 'O escopo é acordado antes de começar.' },
+    { title: 'Implementação', text: 'Colocamos o desenho em prática.' },
+    { title: 'Monitoramento', text: 'O acompanhamento continua depois da entrega.' },
   ],
 };
 
 export const about = {
-  eyebrow: 'Quem somos',
   title: 'Uma parceira de TI, não só um suporte técnico',
-  // O primeiro parágrafo aparece em destaque tipográfico.
-  summary: [
+  statement:
     'A Veritus Tech existe para uma coisa: manter a estrutura tecnológica da sua empresa funcionando, sem drama e sem excesso.',
-    'Estruturamos, configuramos e mantemos o ambiente de TI de pequenas e médias empresas, escritórios e profissionais autônomos. Atendemos de forma remota e presencial, com acompanhamento contínuo depois que o projeto entra no ar.',
-    'O que muda é a forma de conduzir: diagnóstico antes de proposta, escopo acordado antes da execução e clareza em cada etapa. Nada de pacote fechado, nada de promessa irreal. Só o que garante estabilidade, segurança e desempenho no dia a dia.',
-  ],
-  founder: {
-    role: 'Fundador Veritus Tech',
-    name: 'Matheus Peralta',
-    /* A foto fica em public/fundador.jpg. Enquanto o arquivo não existir,
-       o quadro mostra uma silhueta de fallback em vez de imagem quebrada. */
-    photo: '/fundador.jpg',
-    photoAlt: 'Matheus Peralta, fundador da Veritus Tech',
-    /* A foto é um plano inteiro: sem aproximar, o rosto fica pequeno demais
-       para um cartão de fundador. Estes dois valores fazem o recorte.
-       photoFocus é onde o rosto está NA FOTO (x y, a partir do topo-esquerda);
-       photoZoom é o quanto aproximar. Ao trocar a foto, ajuste os dois.
-       Zoom acima de 2 começa a borrar, porque o arquivo tem 400px de lado. */
-    photoFocus: '47% 20%',
-    photoZoom: 1.6,
-    bio: [
-      'Minha especialidade é o desenvolvimento backend: aplicações escaláveis, seguras e de alta performance. Atuo também no frontend, com a stack MERN (MongoDB, Express.js, React e Node.js) e Python, sempre aplicando boas práticas de arquitetura, qualidade de código e engenharia de software. No lado da infraestrutura, administro servidores, virtualizo ambientes e implemento projetos em nuvem e on-premise, o que me permite enxergar todo o ciclo de vida de uma solução: da arquitetura à implantação e operação.',
-      'Como fundador, meu compromisso é claro: entregar soluções confiáveis e preparadas para crescer junto com o negócio dos meus clientes. Cada projeto é uma oportunidade de transformar ideias em resultados concretos.',
-    ],
-    /* Stack principal com o logo oficial de cada tecnologia (ui/TechLogo.jsx).
-       `color` é a cor da marca, revelada no hover; o logo fica neutro em
-       repouso. Express é preto na marca original, invisível no fundo escuro,
-       então usa o branco (como o próprio Express exibe sobre fundo escuro).
-       Infraestrutura fica como chips simples, sem logo. */
-    stack: [
-      { name: 'MongoDB', logo: 'mongodb', color: '#47A248' },
-      { name: 'Express.js', logo: 'express', color: '#e8e8e8' },
-      { name: 'React', logo: 'react', color: '#61DAFB' },
-      { name: 'Node.js', logo: 'node', color: '#5FA04E' },
-      { name: 'Python', logo: 'python', color: '#3776AB' },
-    ],
-    infra: ['Docker', 'Linux', 'Nuvem', 'On-premise', 'APIs REST', 'Bancos SQL'],
-  },
-};
-
-export const audience = {
-  eyebrow: 'Para quem',
-  title: 'Para quem depende da TI funcionando',
-  card: {
-    title: 'Atendemos',
-    description:
-      'A Veritus Tech se conecta com clientes que priorizam clareza, eficiência e soluções que fazem sentido na prática: parceiros, e não só suporte técnico.',
+  text: 'O que muda é a forma de conduzir: diagnóstico antes de proposta, escopo acordado antes da execução e clareza em cada etapa.',
+  audience: {
+    title: 'Para quem depende da TI funcionando',
     items: [
       'Pequenas e médias empresas',
       'Escritórios corporativos',
@@ -262,15 +272,31 @@ export const audience = {
       label: 'Visão',
       text: 'Ser referência em serviços de infraestrutura de TI, reconhecida pela qualidade, confiança e inovação.',
     },
-    {
-      label: 'Como conduzimos',
-      text: 'Cada projeto com responsabilidade e envolvimento genuíno, porque um bom serviço começa com clareza, alinhamento e compromisso real com o resultado.',
-    },
   ],
+  founder: {
+    role: 'Fundador da Veritus Tech',
+    name: 'Matheus Peralta',
+    /* A foto fica em public/fundador.jpg. Enquanto o arquivo não existir,
+       o quadro mostra uma silhueta de fallback em vez de imagem quebrada. */
+    photo: '/fundador.jpg',
+    photoAlt: 'Matheus Peralta, fundador da Veritus Tech',
+    /* A foto é um plano inteiro: sem aproximar, o rosto fica pequeno demais
+       para um cartão de fundador. Estes dois valores fazem o recorte.
+       photoFocus é onde o rosto está NA FOTO (x y, a partir do topo-esquerda);
+       photoZoom é o quanto aproximar. Ao trocar a foto, ajuste os dois.
+       Zoom acima de 2 começa a borrar, porque o arquivo tem 400px de lado. */
+    photoFocus: '47% 20%',
+    photoZoom: 1.6,
+    more: 'Conheça a trajetória',
+    bio: [
+      'Minha especialidade é o desenvolvimento backend: aplicações escaláveis, seguras e de alta performance. Atuo também no frontend, com a stack MERN (MongoDB, Express.js, React e Node.js) e Python, sempre aplicando boas práticas de arquitetura, qualidade de código e engenharia de software. No lado da infraestrutura, administro servidores, virtualizo ambientes e implemento projetos em nuvem e on-premise, o que me permite enxergar todo o ciclo de vida de uma solução: da arquitetura à implantação e operação.',
+      'Como fundador, meu compromisso é claro: entregar soluções confiáveis e preparadas para crescer junto com o negócio dos meus clientes. Cada projeto é uma oportunidade de transformar ideias em resultados concretos.',
+    ],
+    infra: ['Docker', 'Linux', 'Nuvem', 'On-premise', 'APIs REST', 'Bancos SQL'],
+  },
 };
 
 export const faq = {
-  eyebrow: 'Dúvidas frequentes',
   title: 'Antes de falar com a gente',
   lead: 'Respostas rápidas para o que costuma ser perguntado no primeiro contato.',
   items: [
@@ -287,7 +313,7 @@ export const faq = {
     {
       question: 'Como começa um projeto?',
       answer:
-        'Pelo primeiro contato, com um diagnóstico da estrutura que você já tem. A partir daí vêm a visita ao local, o planejamento com escopo acordado, a implementação e o monitoramento contínuo.',
+        'Pelo primeiro contato, com um diagnóstico sem custo da estrutura que você já tem. A partir daí vêm a visita ao local, o planejamento com escopo acordado, a implementação e o monitoramento contínuo.',
     },
     {
       question: 'Preciso trocar toda a minha estrutura?',
@@ -297,15 +323,22 @@ export const faq = {
     {
       question: 'E depois que a implementação termina?',
       answer:
-        'Fica o suporte contínuo. O acompanhamento permanente existe justamente para evitar a parada antes que ela aconteça.',
+        'Fica o suporte contínuo, 24 horas por dia, 7 dias por semana. O acompanhamento permanente existe justamente para evitar a parada antes que ela aconteça.',
     },
   ],
 };
 
 export const contact = {
-  eyebrow: 'Fale com a Veritus',
   title: 'Conte o que está travando na sua estrutura',
-  lead: 'A conversa inicial serve para entender seu ambiente e dizer com honestidade o que faz sentido, sem compromisso.',
-  cta: 'Falar com um especialista',
-  note: 'Mensagem já vem preenchida, é só enviar.',
+  lead: 'O diagnóstico inicial é sem custo. A gente entende o seu ambiente e diz com honestidade o que faz sentido.',
+  form: {
+    needs: {
+      label: 'O que você precisa?',
+      options: ['Rede e ambiente', 'Servidores', 'Segurança', 'Suporte', 'Consultoria', 'Site', 'Treinamento', 'Ainda não sei'],
+    },
+    mode: { label: 'Como prefere ser atendido?', options: ['Remoto', 'Presencial', 'Tanto faz'] },
+    details: { label: 'Conte em poucas palavras (opcional)', placeholder: 'Ex.: o servidor trava toda segunda de manhã' },
+    cta: 'Enviar pelo WhatsApp',
+    note: 'Abre o WhatsApp com a mensagem pronta. Você revisa antes de enviar.',
+  },
 };
