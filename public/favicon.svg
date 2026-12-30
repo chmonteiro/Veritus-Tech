@@ -1,1 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><title>Veritus Tech</title><path fill="#071a35" d="M0 0h64v64H0z"/><path fill="#65cfff" d="M8 24h20v30zM56 10 36 24v30z"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><title>Veritus Tech</title><style>@media (max-width:20px){.i{fill:#65cfff}}</style><path fill="#071a35" d="M0 0h64v64H0z"/><g class="m" fill="none" stroke="#65cfff" stroke-linejoin="round"><path d="M8 11h48L32 54.6z" stroke-width="6"/><path class="i" d="M22 20h20L32 38.2z" stroke-width="4"/></g></svg>
