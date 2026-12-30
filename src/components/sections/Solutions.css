@@ -252,6 +252,13 @@
   justify-items: start;
 }
 
+.chapter__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 24px;
+}
+
 .stack {
   display: flex;
   flex-wrap: wrap;
@@ -491,7 +498,7 @@
     align-items: center;
   }
 
-  .support__foot .btn {
+  .support__foot .chapter__actions {
     justify-self: end;
   }
 

@@ -8,9 +8,9 @@
 export const site = {
   name: 'Veritus Tech',
   tagline: 'Soluções reais, resultados verdadeiros',
-  // Domínio de produção. Os mesmos dados aparecem estáticos em index.html
-  // (canonical, og:url, JSON-LD) e em public/robots.txt e sitemap.xml.
-  // Ao migrar para um domínio próprio, atualize todos esses lugares.
+  // Domínio de produção, sem barra no fim. Canonical, Open Graph, dados
+  // estruturados, sitemap e robots.txt saem daqui: ao migrar para um domínio
+  // próprio, troque só esta linha.
   url: 'https://veritus-tech.vercel.app',
   whatsappNumber: '5511972021478', // usado no link wa.me
   whatsappDisplay: '(11) 97202-1478',
@@ -21,38 +21,46 @@ export const site = {
     'Olá! Vim pelo site da Veritus Tech e gostaria de falar sobre a infraestrutura de TI da minha empresa.',
 };
 
-/* Perfil de SEO da empresa, exibido no bloco discreto do rodapé.
-   É conteúdo real e rastreável pelo Google (não texto oculto de spam):
-   reforça as palavras-chave e o contexto local de forma honesta.
+/* Título e descrição da página inicial na busca. Os das outras páginas ficam
+   em cada arquivo de src/data/pages. */
+export const home = {
+  path: '/',
+  updated: '2026-12-30',
+  title: 'Empresa de TI em São Paulo para PMEs | Veritus Tech',
+  description:
+    'Suporte de TI 24 horas, infraestrutura, servidores, segurança e sites para pequenas e médias empresas em São Paulo e região. Diagnóstico inicial sem custo.',
+};
+
+/* Perfil da empresa: aparece no rodapé e nos dados estruturados.
    Área de atendimento, suporte 24/7 e diagnóstico sem custo confirmados
    pelo cliente em 12/2026. */
 export const seo = {
-  label: 'SEO',
-  heading: 'Veritus Tech: infraestrutura de TI e desenvolvimento web',
+  heading: 'Empresa de TI em São Paulo',
   description:
-    'Empresa de tecnologia especializada em infraestrutura de TI, suporte técnico e desenvolvimento web para pequenas e médias empresas. Estruturamos redes e servidores, mantemos ambientes estáveis e seguros e criamos sites, e-commerces e landing pages de alta conversão.',
-  services: [
-    'Infraestrutura de TI',
-    'Configuração de servidores',
-    'Suporte técnico remoto e presencial',
-    'Segurança da informação',
-    'Consultoria em TI',
-    'Desenvolvimento web',
-  ],
-  region: 'São Paulo e região',
-  coverage: 'Atendimento remoto para todo o Brasil e presencial em São Paulo e região.',
+    'A Veritus Tech cuida de infraestrutura de TI, suporte técnico, servidores, segurança da informação e desenvolvimento de sites para pequenas e médias empresas.',
+  coverage: 'Atendimento remoto em todo o Brasil e presencial em São Paulo e região.',
 };
 
-/* Menu do topo (desktop) e menu mobile. Os ids são os das seções. */
+/* Menu do topo (desktop) e menu mobile. Os ids são os das
+   seções da página inicial; a barra faz o link funcionar nas outras páginas. */
 export const nav = [
-  { label: 'Quem somos', href: '#quem-somos' },
-  { label: 'Soluções', href: '#solucoes' },
-  { label: 'Diferenciais', href: '#diferenciais' },
-  { label: 'Como funciona', href: '#como-funciona' },
-  { label: 'Dúvidas', href: '#duvidas' },
+  { label: 'Quem somos', href: '/#quem-somos' },
+  { label: 'Soluções', href: '/#solucoes' },
+  { label: 'Diferenciais', href: '/#diferenciais' },
+  { label: 'Como funciona', href: '/#como-funciona' },
+  { label: 'Dúvidas', href: '/#duvidas' },
+];
+
+/* Guias: respondem dúvidas de quem ainda está pesquisando. Aparecem no
+   rodapé; o texto completo de cada um fica em src/data/pages. */
+export const guides = [
+  { label: 'Terceirizar a TI vale a pena?', href: '/terceirizacao-de-ti' },
+  { label: 'Servidor local ou nuvem?', href: '/servidor-local-ou-nuvem' },
+  { label: 'Meu site não aparece no Google', href: '/site-nao-aparece-no-google' },
 ];
 
 export const hero = {
+  kicker: 'Empresa de TI em São Paulo para pequenas e médias empresas',
   title: 'Soluções reais,',
   titleAccent: 'resultados verdadeiros',
   description:
@@ -61,7 +69,7 @@ export const hero = {
   ctaSecondary: 'Ver soluções',
   reassurance: 'Diagnóstico inicial sem custo: você entende o cenário antes de decidir.',
   trust: ['Atendimento remoto e presencial', 'Suporte 24/7', 'Soluções sob medida'],
-  image: { src: '/img/rack.webp', width: 647, height: 1455, alt: 'Rack de rede com patch panel, switch e servidores' },
+  image: { src: '/img/rack-de-servidores.webp', width: 647, height: 1455, alt: 'Rack de rede com patch panel, switch e servidores' },
 };
 
 /* Porta de entrada das soluções: o visitante escolhe pelo problema.
@@ -71,14 +79,17 @@ export const solutions = {
   lead: 'Escolha uma porta. Cada uma leva a uma solução, e todas fazem parte da mesma estrutura.',
   problemLabel: 'O problema',
   solutionLabel: 'Como resolvemos',
-  /* `topic` completa a mensagem do WhatsApp: "gostaria de falar sobre ...".
+  /* `page` é a página completa da solução e `more` o texto do link até ela.
+     `topic` completa a mensagem do WhatsApp: "gostaria de falar sobre ...".
      `layout` e as imagens são tratados em sections/Solutions.jsx. */
   items: [
     {
       id: 'ambientes',
       door: 'A rede cai ou engasga',
-      short: 'Ambientes corporativos',
-      name: 'Estruturação de ambientes corporativos',
+      short: 'Infraestrutura e redes',
+      page: '/infraestrutura-de-ti',
+      more: 'Ver infraestrutura de TI em detalhe',
+      name: 'Infraestrutura de TI e redes',
       title: 'A empresa cresceu. A rede ficou para trás.',
       problem:
         'Cabo improvisado, Wi-Fi instável e estação sem padrão. Cada contratação nova vira mais retrabalho.',
@@ -91,13 +102,15 @@ export const solutions = {
       ],
       cta: 'Organizar minha rede',
       topic: 'a rede e o ambiente da minha empresa',
-      image: { src: '/img/rede.webp', width: 1348, height: 951, alt: 'Maquete de escritório com estações de trabalho, sala de reunião e sala técnica' },
+      image: { src: '/img/rede-corporativa-escritorio.webp', width: 1348, height: 951, alt: 'Maquete de escritório com estações de trabalho, sala de reunião e sala técnica' },
     },
     {
       id: 'servidores',
       door: 'O servidor trava e tudo para',
       short: 'Servidores',
-      name: 'Configuração de servidores',
+      page: '/manutencao-de-servidores',
+      more: 'Ver manutenção de servidores em detalhe',
+      name: 'Configuração e manutenção de servidores',
       title: 'Servidor não pode ser surpresa.',
       problem: 'Quando o servidor trava, sistema, arquivos e atendimento param juntos.',
       solution:
@@ -109,13 +122,15 @@ export const solutions = {
       ],
       cta: 'Falar sobre meu servidor',
       topic: 'o servidor da minha empresa',
-      image: { src: '/img/servidor.webp', width: 959, height: 976, alt: 'Servidor em vista explodida: tampa, discos, ventoinhas, placa e chassi' },
+      image: { src: '/img/servidor-vista-explodida.webp', width: 959, height: 976, alt: 'Servidor em vista explodida: tampa, discos, ventoinhas, placa e chassi' },
     },
     {
       id: 'seguranca',
       door: 'Tenho medo de perder dados',
-      short: 'Segurança e estabilidade',
-      name: 'Segurança e estabilidade',
+      short: 'Segurança da informação',
+      page: '/seguranca-da-informacao',
+      more: 'Ver segurança da informação em detalhe',
+      name: 'Segurança da informação',
       title: 'Proteção antes do susto.',
       problem: 'Dado exposto ou sistema fora do ar custa tempo, dinheiro e a confiança do seu cliente.',
       solution:
@@ -123,13 +138,15 @@ export const solutions = {
       benefits: ['Dados e operação protegidos por padrão', 'Continuidade pensada desde o desenho'],
       cta: 'Proteger minha operação',
       topic: 'a segurança da minha operação',
-      image: { src: '/img/cofre.webp', width: 943, height: 700, alt: 'Cofre aberto com módulos de servidor protegidos dentro' },
+      image: { src: '/img/cofre-protecao-de-dados.webp', width: 943, height: 700, alt: 'Cofre aberto com módulos de servidor protegidos dentro' },
     },
     {
       id: 'suporte',
       door: 'Ninguém responde quando preciso',
-      short: 'Suporte contínuo',
-      name: 'Suporte contínuo, remoto e presencial',
+      short: 'Suporte de TI',
+      page: '/suporte-de-ti',
+      more: 'Ver suporte de TI em detalhe',
+      name: 'Suporte de TI remoto e presencial',
       title: 'Perto, mesmo à distância.',
       problem:
         'Chamado parado é equipe parada. E o fornecedor que some depois da entrega deixa o problema com você.',
@@ -138,12 +155,12 @@ export const solutions = {
         {
           title: 'Remoto',
           text: 'Muita coisa se resolve à distância, em todo o Brasil.',
-          image: { src: '/img/laptop.webp', width: 957, height: 743, alt: 'Notebook com headset de atendimento' },
+          image: { src: '/img/suporte-remoto-notebook-headset.webp', width: 957, height: 743, alt: 'Notebook com headset de atendimento' },
         },
         {
           title: 'Presencial',
           text: 'Quando o ambiente exige verificação no local, a visita faz parte do processo. São Paulo e região.',
-          image: { src: '/img/maleta.webp', width: 910, height: 952, alt: 'Maleta técnica aberta com testador de fibra e ferramentas' },
+          image: { src: '/img/maleta-tecnica-suporte-presencial.webp', width: 910, height: 952, alt: 'Maleta técnica aberta com testador de fibra e ferramentas' },
         },
       ],
       cta: 'Pedir atendimento',
@@ -152,8 +169,10 @@ export const solutions = {
     {
       id: 'consultoria',
       door: 'Não sei o que vale comprar',
-      short: 'Consultoria',
-      name: 'Consultoria e soluções sob medida',
+      short: 'Consultoria de TI',
+      page: '/consultoria-de-ti',
+      more: 'Ver consultoria de TI em detalhe',
+      name: 'Consultoria de TI sob medida',
       title: 'Antes de comprar, entenda.',
       problem: 'Comprar equipamento ou fechar pacote sem diagnóstico é pagar pelo que você não precisa.',
       solution:
@@ -165,13 +184,15 @@ export const solutions = {
       ],
       cta: 'Pedir um diagnóstico',
       topic: 'um diagnóstico da minha estrutura',
-      image: { src: '/img/bandeja.webp', width: 1402, height: 884, alt: 'Bandeja com encaixe sob medida para cada equipamento de rede' },
+      image: { src: '/img/equipamentos-de-rede-sob-medida.webp', width: 1402, height: 884, alt: 'Bandeja com encaixe sob medida para cada equipamento de rede' },
     },
     {
       id: 'web',
       door: 'Meu site não traz contato',
-      short: 'Desenvolvimento web',
-      name: 'Desenvolvimento web',
+      short: 'Desenvolvimento de sites',
+      page: '/desenvolvimento-de-sites',
+      more: 'Ver desenvolvimento de sites em detalhe',
+      name: 'Desenvolvimento de sites',
       title: 'Um site que trabalha por você.',
       problem: 'Site lento, que não aparece na busca e não leva a contato é custo, não canal de venda.',
       solution: 'Construímos para carregar rápido, aparecer na busca e transformar visita em contato.',
@@ -190,14 +211,14 @@ export const solutions = {
       id: 'treinamento',
       door: 'A equipe não usa direito',
       short: 'Treinamento',
-      name: 'Treinamento para equipe',
+      name: 'Treinamento de TI para equipes',
       title: 'Tecnologia boa é a que o time usa.',
       problem: 'Ferramenta mal usada vira chamado. Chamado repetido vira tempo perdido.',
       solution: 'Seu time usando bem o ambiente e abrindo menos chamados.',
       solutionLabel: 'O que você ganha',
       cta: 'Treinar minha equipe',
       topic: 'treinamento para a minha equipe',
-      image: { src: '/img/mesa.webp', width: 1099, height: 852, alt: 'Mesa de treinamento com quatro notebooks' },
+      image: { src: '/img/mesa-de-treinamento-notebooks.webp', width: 1099, height: 852, alt: 'Mesa de treinamento com quatro notebooks' },
     },
   ],
 };
@@ -276,9 +297,9 @@ export const about = {
   founder: {
     role: 'Fundador da Veritus Tech',
     name: 'Matheus Peralta',
-    /* A foto fica em public/fundador.jpg. Enquanto o arquivo não existir,
+    /* A foto fica em public/img. Enquanto o arquivo não existir,
        o quadro mostra uma silhueta de fallback em vez de imagem quebrada. */
-    photo: '/fundador.jpg',
+    photo: '/img/matheus-peralta-fundador.webp',
     photoAlt: 'Matheus Peralta, fundador da Veritus Tech',
     /* A foto é um plano inteiro: sem aproximar, o rosto fica pequeno demais
        para um cartão de fundador. Estes dois valores fazem o recorte.

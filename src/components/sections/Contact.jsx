@@ -26,10 +26,11 @@ function buildMessage({ needs, mode, details }) {
 /**
  * Pedido sem backend: as escolhas viram a mensagem do WhatsApp.
  * O envio é um link de verdade, então nenhum bloqueador de pop-up atrapalha.
+ * `need` já chega marcado nas páginas de solução.
  */
-export default function Contact() {
+export default function Contact({ need }) {
   const ref = useReveal();
-  const [order, setOrder] = useState({ needs: [], mode: '', details: '' });
+  const [order, setOrder] = useState({ needs: need ? [need] : [], mode: '', details: '' });
   const { form } = contact;
 
   const toggleNeed = (need) =>
@@ -61,7 +62,7 @@ export default function Contact() {
         {/* O cabo termina aqui, plugado no pedido */}
         <form className="order" data-fiber-scene onSubmit={(event) => event.preventDefault()}>
           <Port className="order__plug">
-            <img src="/img/conector.webp" width="620" height="181" alt="" />
+            <img src="/img/conector-fibra-optica-lc.webp" width="620" height="181" alt="" loading="lazy" />
           </Port>
           <span className="order__socket" aria-hidden="true" />
 

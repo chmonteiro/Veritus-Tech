@@ -26,6 +26,9 @@
   /* Ciano só existe na fibra e no foco do teclado */
   --fiber: #2fd8ff;
 
+  /* Azul-claro do símbolo, o mesmo do favicon */
+  --brand: #65cfff;
+
   /* Âmbar só existe no botão principal */
   --cta: #ffb400;
   --cta-hover: #ffc94a;
@@ -33,8 +36,8 @@
   --cta-ink: #0a0f1f;
 
   /* Tipografia */
-  --font-display: 'Funnel Display', system-ui, sans-serif;
-  --font-body: 'Funnel Sans', system-ui, sans-serif;
+  --font-display: 'Funnel Display', 'Funnel Display fallback', system-ui, sans-serif;
+  --font-body: 'Funnel Sans', 'Funnel Sans fallback', system-ui, sans-serif;
 
   /* Layout: --container inclui a margem lateral */
   --container: 1360px;

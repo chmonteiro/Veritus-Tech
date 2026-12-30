@@ -2,6 +2,7 @@ import { hero } from '../../data/content.js';
 import { WhatsAppIcon } from '../ui/Icon.jsx';
 import Port from '../fiber/Port.jsx';
 import { whatsappLink, externalLink } from '../../lib/whatsapp.js';
+import { responsive } from '../../lib/image.js';
 import './Hero.css';
 
 export default function Hero() {
@@ -9,7 +10,7 @@ export default function Hero() {
     <section className="hero" id="topo" data-fiber-block>
       <div className="container hero__inner">
         <h1 className="hero__title">
-          {hero.title} <span>{hero.titleAccent}</span>
+          <small className="hero__kicker">{hero.kicker}</small> {hero.title} <span>{hero.titleAccent}</span>
         </h1>
 
         <div className="hero__offer">
@@ -33,7 +34,11 @@ export default function Hero() {
 
         {/* O cabo nasce aqui: o rack é a origem da luz que percorre a página */}
         <div className="hero__scene" data-fiber-scene>
-          <img {...hero.image} className="hero__rack" fetchpriority="high" />
+          <img
+            {...responsive(hero.image, '(min-width: 1024px) 27vw, 310px')}
+            className="hero__rack"
+            fetchpriority="high"
+          />
           <Port className="hero__port" />
         </div>
       </div>

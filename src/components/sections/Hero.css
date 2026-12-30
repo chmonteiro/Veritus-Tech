@@ -23,6 +23,18 @@
   display: block;
 }
 
+/* Faz parte do H1: diz ao Google e a quem chega o que a empresa é */
+.hero__kicker {
+  display: block;
+  margin-bottom: 0.9em;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: clamp(1.06rem, 1.5vw, 1.32rem);
+  line-height: 1.3;
+  letter-spacing: 0;
+  color: var(--link);
+}
+
 .hero__offer {
   position: relative;
   z-index: 3;

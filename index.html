@@ -2,99 +2,21 @@
 <html lang="pt-BR">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#080c1a" />
-
-    <!-- ==========================================================
-         SEO
-         Domínio de produção: https://veritus-tech.vercel.app
-         Ao trocar por um domínio próprio, atualize aqui (canonical, og:url,
-         JSON-LD), em public/robots.txt e sitemap.xml, e em content.js (site.url).
-         ========================================================== -->
-    <title>Veritus Tech | Infraestrutura de TI e Desenvolvimento Web</title>
-    <meta
-      name="description"
-      content="Infraestrutura de TI, suporte técnico e desenvolvimento web para pequenas e médias empresas. Redes, servidores, segurança e sites de alta conversão. Fale com um especialista."
-    />
-    <link rel="canonical" href="https://veritus-tech.vercel.app/" />
-    <meta name="robots" content="index, follow, max-image-preview:large" />
-    <meta name="author" content="Veritus Tech" />
-
-    <!-- Local / geo -->
-    <meta name="geo.region" content="BR-SP" />
-    <meta name="geo.placename" content="São Paulo" />
-
-    <!-- Open Graph (compartilhamento em redes) -->
-    <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="Veritus Tech" />
-    <meta property="og:locale" content="pt_BR" />
-    <meta property="og:url" content="https://veritus-tech.vercel.app/" />
-    <meta property="og:title" content="Veritus Tech | Infraestrutura de TI e Desenvolvimento Web" />
-    <meta
-      property="og:description"
-      content="Infraestrutura de TI, suporte técnico e desenvolvimento web para pequenas e médias empresas. Soluções reais, resultados verdadeiros."
-    />
-    <meta property="og:image" content="https://veritus-tech.vercel.app/og-image.png" />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Veritus Tech: Infraestrutura de TI e Desenvolvimento Web" />
-
-    <!-- Twitter -->
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Veritus Tech | Infraestrutura de TI e Desenvolvimento Web" />
-    <meta
-      name="twitter:description"
-      content="Infraestrutura de TI, suporte técnico e desenvolvimento web para pequenas e médias empresas."
-    />
-    <meta name="twitter:image" content="https://veritus-tech.vercel.app/og-image.png" />
-
-    <!-- Dados estruturados: ajudam o Google a entender a empresa e a
-         exibir resultados ricos (nome, serviços, contato, área atendida). -->
-    <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@type": "ProfessionalService",
-        "name": "Veritus Tech",
-        "description": "Infraestrutura de TI, suporte técnico e desenvolvimento web para pequenas e médias empresas.",
-        "url": "https://veritus-tech.vercel.app/",
-        "image": "https://veritus-tech.vercel.app/og-image.png",
-        "email": "veritustech@gmail.com",
-        "telephone": "+55-11-97202-1478",
-        "priceRange": "$$",
-        "slogan": "Soluções reais, resultados verdadeiros",
-        "areaServed": [
-          { "@type": "City", "name": "São Paulo" },
-          { "@type": "Country", "name": "Brasil" }
-        ],
-        "address": {
-          "@type": "PostalAddress",
-          "addressRegion": "SP",
-          "addressCountry": "BR"
-        },
-        "sameAs": ["https://instagram.com/veritus_tech"],
-        "hasOfferCatalog": {
-          "@type": "OfferCatalog",
-          "name": "Serviços",
-          "itemListElement": [
-            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Infraestrutura de TI" } },
-            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Configuração de servidores" } },
-            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Suporte técnico remoto e presencial" } },
-            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Segurança da informação" } },
-            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Consultoria em TI" } },
-            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Desenvolvimento web" } }
-          ]
-        }
-      }
-    </script>
-
-    <!-- Fontes: Funnel Display (títulos) e Funnel Sans (texto) -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@600;700&family=Funnel+Sans:wght@400;600&display=swap"
-      rel="stylesheet"
-    />
+    <!-- Título, descrição, canonical, Open Graph e dados estruturados de cada
+         página são gerados no build por src/lib/seo.js. Nada de SEO fica aqui. -->
+    <title>Veritus Tech</title>
+    <meta name="theme-color" content="#071a35" />
+    <!-- ?v= muda junto com o desenho do ícone: navegador guarda favicon por muito tempo -->
+    <link rel="icon" href="/favicon.ico?v=2" sizes="16x16 32x32 48x48" />
+    <link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.png?v=2" type="image/png" sizes="96x96" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="preload" href="/src/assets/fonts/funnel-display.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/src/assets/fonts/funnel-sans.woff2" as="font" type="font/woff2" crossorigin />
+    <!-- Só esconde o que vai animar quando há JavaScript para mostrar de volta -->
+    <script>document.documentElement.classList.add('js')</script>
   </head>
   <body>
     <div id="root"></div>

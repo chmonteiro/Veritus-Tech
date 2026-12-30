@@ -73,8 +73,8 @@ function Chapter({ item }) {
     <article className={`chapter chapter--${layout.side} chapter--${item.id}`} id={item.id} data-fiber-block>
       <div className="container chapter__inner reveal" ref={ref}>
         <header className="chapter__head">
-          <p className="chapter__name">{item.name}</p>
-          <h3 className="section-title">{item.title}</h3>
+          <h3 className="chapter__name">{item.name}</h3>
+          <p className="section-title">{item.title}</p>
           <Point label={solutions.problemLabel}>{item.problem}</Point>
         </header>
 
@@ -111,8 +111,8 @@ function SupportChapter({ item }) {
       <div className="container support reveal" ref={ref}>
         <header className="support__head">
           <div>
-            <p className="chapter__name">{item.name}</p>
-            <h3 className="section-title">{item.title}</h3>
+            <h3 className="chapter__name">{item.name}</h3>
+            <p className="section-title">{item.title}</p>
           </div>
           <Point label={solutions.problemLabel}>{item.problem}</Point>
         </header>
@@ -152,9 +152,16 @@ function Point({ label, children }) {
 
 function Cta({ item }) {
   return (
-    <a {...externalLink} href={whatsappAbout(item.topic)} className="btn btn--secondary">
-      <WhatsAppIcon size={18} />
-      {item.cta}
-    </a>
+    <div className="chapter__actions">
+      <a {...externalLink} href={whatsappAbout(item.topic)} className="btn btn--secondary">
+        <WhatsAppIcon size={18} />
+        {item.cta}
+      </a>
+      {item.page && (
+        <a href={item.page} className="text-link">
+          {item.more}
+        </a>
+      )}
+    </div>
   );
 }

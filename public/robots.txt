@@ -1,5 +1,0 @@
-# Veritus Tech — permite indexação total e aponta o sitemap.
-User-agent: *
-Allow: /
-
-Sitemap: https://veritus-tech.vercel.app/sitemap.xml

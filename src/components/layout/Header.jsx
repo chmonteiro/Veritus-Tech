@@ -4,7 +4,7 @@ import MobileMenu from './MobileMenu.jsx';
 import { nav } from '../../data/content.js';
 import './Header.css';
 
-export default function Header() {
+export default function Header({ contactHref }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [pastHero, setPastHero] = useState(false);
   const [activeId, setActiveId] = useState('');
@@ -42,7 +42,7 @@ export default function Header() {
           {/* Navegação desktop */}
           <nav className="header__nav" aria-label="Navegação principal">
             {nav.map((item) => {
-              const isActive = activeId === item.href.slice(1);
+              const isActive = activeId === item.href.split('#')[1];
               return (
                 <a
                   key={item.href}
@@ -57,7 +57,7 @@ export default function Header() {
           </nav>
 
           <a
-            href="#contato"
+            href={contactHref}
             className={`btn header__cta ${pastHero && activeId !== 'contato' ? 'btn--primary' : 'btn--secondary'}`}
           >
             Pedir atendimento

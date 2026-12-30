@@ -16,12 +16,12 @@ export default function SitePreview() {
           <div className="preview__hero">
             <b>Seu produto em destaque</b>
             <em>Pedir orçamento</em>
-            <img src="/img/laptop.webp" width="957" height="743" alt="" loading="lazy" />
+            <img src="/img/suporte-remoto-notebook-headset-400.webp" width="400" height="311" alt="" loading="lazy" />
           </div>
           <div className="preview__cards">
-            <img src="/img/bandeja.webp" width="1402" height="884" alt="" loading="lazy" />
-            <img src="/img/cofre.webp" width="943" height="700" alt="" loading="lazy" />
-            <img src="/img/maleta.webp" width="910" height="952" alt="" loading="lazy" />
+            <img src="/img/equipamentos-de-rede-sob-medida-400.webp" width="400" height="252" alt="" loading="lazy" />
+            <img src="/img/cofre-protecao-de-dados-400.webp" width="400" height="297" alt="" loading="lazy" />
+            <img src="/img/maleta-tecnica-suporte-presencial-400.webp" width="400" height="418" alt="" loading="lazy" />
           </div>
         </div>
       </div>
@@ -30,8 +30,8 @@ export default function SitePreview() {
           <b>Seu produto em destaque</b>
           <em>Contato</em>
         </div>
-        <img src="/img/bandeja.webp" width="1402" height="884" alt="" loading="lazy" />
-        <img src="/img/cofre.webp" width="943" height="700" alt="" loading="lazy" />
+        <img src="/img/equipamentos-de-rede-sob-medida-400.webp" width="400" height="252" alt="" loading="lazy" />
+        <img src="/img/cofre-protecao-de-dados-400.webp" width="400" height="297" alt="" loading="lazy" />
       </div>
     </div>
   );

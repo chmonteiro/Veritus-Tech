@@ -8,7 +8,7 @@ export default function About() {
   const ref = useReveal();
   const { founder } = about;
 
-  /* Se public/fundador.jpg faltar, esconde o <img> e o quadro fica vazio
+  /* Se a foto faltar, esconde o <img> e o quadro fica vazio
      em vez de mostrar imagem quebrada. */
   const [photoFailed, setPhotoFailed] = useState(false);
 
