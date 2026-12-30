@@ -32,7 +32,7 @@ export const home = {
 };
 
 /* Perfil da empresa: aparece no rodapé e nos dados estruturados.
-   Área de atendimento, suporte 24/7 e diagnóstico sem custo confirmados
+   Área de atendimento, suporte 24/7, diagnóstico sem custo e cabeamento confirmados
    pelo cliente em 12/2026. */
 export const seo = {
   heading: 'Empresa de TI em São Paulo',
@@ -80,6 +80,7 @@ export const solutions = {
   problemLabel: 'O problema',
   solutionLabel: 'Como resolvemos',
   /* `page` é a página completa da solução e `more` o texto do link até ela.
+     `also` é uma segunda página do mesmo assunto, sem capítulo próprio aqui.
      `topic` completa a mensagem do WhatsApp: "gostaria de falar sobre ...".
      `layout` e as imagens são tratados em sections/Solutions.jsx. */
   items: [
@@ -89,6 +90,7 @@ export const solutions = {
       short: 'Infraestrutura e redes',
       page: '/infraestrutura-de-ti',
       more: 'Ver infraestrutura de TI em detalhe',
+      also: { name: 'Cabeamento estruturado', page: '/cabeamento-estruturado' },
       name: 'Infraestrutura de TI e redes',
       title: 'A empresa cresceu. A rede ficou para trás.',
       problem:
@@ -222,6 +224,11 @@ export const solutions = {
     },
   ],
 };
+
+/** Todas as páginas de solução, para rodapé, links internos e schema. */
+export const servicePages = solutions.items
+  .filter((item) => item.page)
+  .flatMap((item) => [{ name: item.name, short: item.short, page: item.page }, ...(item.also ? [item.also] : [])]);
 
 /* Os cinco valores, na ordem das camadas de um cabo de fibra: do núcleo para
    fora. `layer` nomeia a camada desenhada em sections/Values.jsx. */

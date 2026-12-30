@@ -40,7 +40,7 @@ export default {
           list: [
             '**O roteador da operadora foi feito para uma casa.** Com vinte ou trinta aparelhos ligados ao mesmo tempo, ele é o primeiro a engasgar.',
             '**O repetidor divide a velocidade.** Ele usa o mesmo ar para falar com você e com o roteador. Um ponto de acesso ligado por cabo entrega muito mais.',
-            '**Um cabo ruim derruba um setor inteiro.** E, sem identificação, achar qual deles é o culpado leva a tarde toda.',
+            '**Um cabo ruim derruba um setor inteiro.** E, sem identificação, achar qual deles é o culpado leva a tarde toda. É o que o [cabeamento estruturado](/cabeamento-estruturado) resolve.',
             '**Visitantes na mesma rede dos seus arquivos.** O celular do cliente não deveria enxergar o seu servidor.',
           ],
         },
@@ -84,5 +84,5 @@ export default {
     { question: 'Dá para melhorar a rede sem parar a empresa?', answer: 'Na maioria dos casos, sim. A implantação é dividida em etapas, e as trocas que derrubam a conexão são combinadas para horários de menor movimento.' },
     { question: 'A infraestrutura pode ficar na nuvem?', answer: 'Parte dela, sim: servidores, arquivos e sistemas podem ir para a nuvem. A rede do escritório continua existindo, porque é ela que leva as pessoas até a nuvem.' },
   ],
-  related: ['/manutencao-de-servidores', '/seguranca-da-informacao', '/consultoria-de-ti'],
+  related: ['/cabeamento-estruturado', '/manutencao-de-servidores', '/seguranca-da-informacao'],
 };

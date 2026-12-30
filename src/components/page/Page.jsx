@@ -1,4 +1,4 @@
-import { guides, solutions } from '../../data/content.js';
+import { guides, servicePages } from '../../data/content.js';
 import { whatsappAbout, externalLink } from '../../lib/whatsapp.js';
 import { WhatsAppIcon } from '../ui/Icon.jsx';
 import RichText from '../ui/RichText.jsx';
@@ -9,7 +9,7 @@ import Faq from '../sections/Faq.jsx';
 import './Page.css';
 
 const labels = Object.fromEntries([
-  ...solutions.items.filter((item) => item.page).map((item) => [item.page, item.name]),
+  ...servicePages.map((item) => [item.page, item.name]),
   ...guides.map((guide) => [guide.href, guide.label]),
 ]);
 

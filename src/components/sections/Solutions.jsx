@@ -162,6 +162,11 @@ function Cta({ item }) {
           {item.more}
         </a>
       )}
+      {item.also && (
+        <a href={item.also.page} className="text-link">
+          {item.also.name}
+        </a>
+      )}
     </div>
   );
 }

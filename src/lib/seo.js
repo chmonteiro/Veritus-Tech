@@ -1,4 +1,4 @@
-import { about, seo, site, solutions } from '../data/content.js';
+import { about, seo, servicePages, site } from '../data/content.js';
 
 /* Cabeçalho de cada página, robots.txt e sitemap, gerados no build.
    Uma página é { path, title, description, updated, type?, crumb?, service? }. */
@@ -117,15 +117,13 @@ export function buildSchema(page) {
 
   if (isHome) {
     graph.push(
-      ...solutions.items
-        .filter((item) => item.page)
-        .map((item) => ({
-          '@type': 'Service',
-          '@id': `${abs(item.page)}#servico`,
-          name: item.name,
-          url: abs(item.page),
-          provider: { '@id': orgId },
-        }))
+      ...servicePages.map((item) => ({
+        '@type': 'Service',
+        '@id': `${abs(item.page)}#servico`,
+        name: item.name,
+        url: abs(item.page),
+        provider: { '@id': orgId },
+      }))
     );
   }
 

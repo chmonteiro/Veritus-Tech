@@ -1,5 +1,5 @@
 import Logo from '../ui/Logo.jsx';
-import { site, seo, nav, guides, solutions } from '../../data/content.js';
+import { site, seo, nav, guides, servicePages } from '../../data/content.js';
 import { whatsappLink, externalLink } from '../../lib/whatsapp.js';
 import './Footer.css';
 
@@ -18,11 +18,12 @@ export default function Footer() {
 
         <nav aria-label="Soluções">
           <p className="footer__title">Soluções</p>
-          {solutions.items.map((item) => (
-            <a key={item.id} href={item.page || `/#${item.id}`}>
-              {item.short}
+          {servicePages.map((item) => (
+            <a key={item.page} href={item.page}>
+              {item.short || item.name}
             </a>
           ))}
+          <a href="/#treinamento">Treinamento</a>
         </nav>
 
         <nav aria-label="Links do rodapé">

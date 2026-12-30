@@ -360,7 +360,7 @@
   }
 
   .chapter--ambientes .chapter__answer {
-    grid-template-columns: 1fr 1fr auto;
+    grid-template-columns: 1fr 1fr 290px; /* fixa: os links quebram em vez de espremer o texto */
     gap: 60px;
     align-items: start;
   }
